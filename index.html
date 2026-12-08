@@ -57,8 +57,8 @@
         
         <!-- Brand / Monogram -->
         <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl border border-amber-700/40 dark:border-amber-400/40 bg-ivory-50 dark:bg-obsidian-800 overflow-hidden shadow-sm group-hover:border-amber-600 transition-all">
-            <img src="RONI.jpg" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Sigid Khoironi, S.E." class="w-full h-full object-cover object-top" />
+          <div class="w-11 h-11 rounded-full bg-white dark:bg-obsidian-800 p-0.5 border border-amber-700/40 dark:border-amber-400/40 overflow-hidden shadow-sm group-hover:border-amber-600 group-hover:scale-105 transition-all shrink-0">
+            <img src="LOGO.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Logo Sigid Khoironi, S.E." class="w-full h-full object-contain rounded-full" />
           </div>
           <div>
             <span class="block font-serif font-bold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white leading-none">
@@ -224,9 +224,34 @@
         <!-- Interactive Chapter Selector Tabs + Editorial Reader -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          <!-- Chapter Navigation List (Left 5 Cols) -->
-          <div class="lg:col-span-5 space-y-3" id="chapter-tabs">
-            <!-- Rendered dynamically via JS for seamless bilingual switching -->
+          <!-- Left Column: Official Biography & Portfolio Photo Card (RONI_2.jpg) + Chapter Navigation -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Official Biography & Portfolio Framed Portrait Card -->
+            <div class="rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700/90 p-4 shadow-lg">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-200 dark:bg-slate-800">
+                <img 
+                  src="RONI_2.jpg" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/B45309/FAF8F5?text=Biografi+%26+Portofolio+Resmi';" 
+                  alt="Biografi & Portofolio Resmi - Sigid Khoironi, S.E." 
+                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-amber-400/40 text-amber-300 text-[11px] font-semibold tracking-wider uppercase shadow">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span data-i18n="heroBadge">Biografi & Portofolio Resmi</span>
+                  </span>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white">
+                  <p class="font-serif font-bold text-base text-white">Sigid Khoironi, S.E.</p>
+                  <p data-i18n="bioCardCaption" class="text-xs text-amber-200/90 mt-0.5">Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart & Pengembang Aplikasi</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chapter Navigation List -->
+            <div class="space-y-3" id="chapter-tabs">
+              <!-- Rendered dynamically via JS for seamless bilingual switching -->
+            </div>
           </div>
 
           <!-- Active Chapter Editorial Reader (Right 7 Cols) -->
@@ -517,8 +542,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl border border-amber-700/40 dark:border-amber-400/40 overflow-hidden shrink-0">
-            <img src="RONI.jpg" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Sigid Khoironi, S.E." class="w-full h-full object-cover object-top" />
+          <div class="w-11 h-11 rounded-full bg-white dark:bg-obsidian-800 p-0.5 border border-amber-700/40 dark:border-amber-400/40 overflow-hidden shadow-sm shrink-0">
+            <img src="LOGO.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Logo Sigid Khoironi, S.E." class="w-full h-full object-contain rounded-full" />
           </div>
           <div>
             <span class="block font-serif font-bold text-stone-900 dark:text-white">Sigid Khoironi, S.E.</span>
@@ -572,6 +597,7 @@
         bioEyebrow: "Catatan Perjalanan Hidup",
         bioTitle: "Lima Babak Ketekunan & Karya",
         bioIntro: "Tidak semua perjalanan menuju kesuksesan dimulai dari kemudahan. Kisah Sigid Khoironi adalah bukti bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang dapat membuka jalan menuju masa depan yang luas.",
+        bioCardCaption: "Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart & Pengembang Aplikasi",
         btnPrevChapter: "Bab Sebelumnya",
         btnNextChapter: "Bab Selanjutnya",
         chapters: [
@@ -734,6 +760,7 @@
         bioEyebrow: "Chronicles of a Journey",
         bioTitle: "Five Chapters of Perseverance & Creation",
         bioIntro: "Not every path to success begins with ease. Sigid Khoironi's story demonstrates how a willingness to learn, discipline, and courage to seize opportunities open doors to a broader future.",
+        bioCardCaption: "SMK Muhammadiyah 01 Keling Alumnus • Owner of SinarMart & App Developer",
         btnPrevChapter: "Previous Chapter",
         btnNextChapter: "Next Chapter",
         chapters: [
