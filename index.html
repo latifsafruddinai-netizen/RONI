@@ -1,1116 +1,1023 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sigid Khoironi, S.E. — Pengusaha & Pengembang Aplikasi Digital</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Playfair Display (Classic Editorial) & Plus Jakarta Sans (Clean Modern) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            ivory: {
-              50: '#FDFCFA',
-              100: '#FAF8F5',
-              200: '#F2EDE4',
-              300: '#E5DCCB',
-            },
-            obsidian: {
-              800: '#1E293B',
-              900: '#0F172A',
-              950: '#090E1A',
-            },
-            amberclassic: {
-              600: '#B45309',
-              500: '#D97706',
-              400: '#F59E0B',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigid Khoironi, S.E. — Pengusaha & Pengembang Aplikasi Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        wpap: {
+                            gold: '#FACC15',
+                            amber: '#F59E0B',
+                            royal: '#1D4ED8',
+                            cyan: '#06B6D4',
+                            coral: '#EF4444',
+                            purple: '#7E22CE',
+                            navy: '#0F172A'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  </script>
+    </script>
+    <style>
+        /* Custom subtle WPAP geometric background pattern */
+        .wpap-bg-light {
+            background-image: radial-gradient(circle at 15% 20%, rgba(250, 204, 21, 0.14) 0%, transparent 40%),
+                              radial-gradient(circle at 85% 30%, rgba(29, 78, 216, 0.10) 0%, transparent 45%),
+                              radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.08) 0%, transparent 45%);
+        }
+        .wpap-bg-dark {
+            background-image: radial-gradient(circle at 15% 20%, rgba(250, 204, 21, 0.12) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 50% 85%, rgba(126, 34, 206, 0.16) 0%, transparent 50%);
+        }
+        /* WPAP Gradient Border Ring */
+        .wpap-ring {
+            background: conic-gradient(from 45deg, #FACC15, #EF4444, #7E22CE, #1D4ED8, #06B6D4, #FACC15);
+        }
+        /* Smooth theme transitions */
+        body, nav, section, article, footer, div, button, a {
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+    </style>
 </head>
-<body class="bg-ivory-100 text-stone-900 dark:bg-obsidian-900 dark:text-slate-100 font-sans antialiased transition-colors duration-500 selection:bg-amber-700 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- Sticky Editorial Navigation -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-ivory-100/90 dark:bg-obsidian-900/90 border-b border-stone-200/80 dark:border-slate-800 transition-colors duration-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Brand / Monogram -->
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-full bg-white dark:bg-obsidian-800 p-0.5 border border-amber-700/40 dark:border-amber-400/40 overflow-hidden shadow-sm group-hover:border-amber-600 group-hover:scale-105 transition-all shrink-0">
-            <img src="LOGO.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Logo Sigid Khoironi, S.E." class="w-full h-full object-contain rounded-full" />
-          </div>
-          <div>
-            <span class="block font-serif font-bold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white leading-none">
-              Sigid Khoironi, S.E.
-            </span>
-            <span data-i18n="brandSubtitle" class="block text-[11px] uppercase tracking-widest text-amber-700 dark:text-amber-400 font-medium mt-1">
-              Pengusaha & Pengembang Aplikasi Digital
-            </span>
-          </div>
-        </a>
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand & Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 wpap-ring shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-white dark:bg-slate-900 flex items-center justify-center">
+                            <img src="LOGO.png" 
+                                 alt="Logo Sigid Khoironi, S.E." 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120/1D4ED8/FACC15?text=SK';"
+                                 class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Sigid Khoironi<span class="text-amber-500">, S.E.</span>
+                        </span>
+                        <span data-i18n="navSubtitle" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                            Pengusaha & Pengembang Aplikasi
+                        </span>
+                    </div>
+                </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600 dark:text-slate-300">
-          <a href="#biografi" data-i18n="navStory" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Kisah & Biografi</a>
-          <a href="#linimasa" data-i18n="navTimeline" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Linimasa</a>
-          <a href="#karya" data-i18n="navWorks" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Karya & Fokus</a>
-          <a href="#inspirasi" data-i18n="navInspire" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Manifesto</a>
-          <a href="#kontak" data-i18n="navContact" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Kontak</a>
-        </nav>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" data-i18n="navHome" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-blue-700 dark:hover:text-amber-400">
+                        Beranda
+                    </a>
+                    <a href="#perjalanan" data-i18n="navJourney" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-blue-700 dark:hover:text-amber-400">
+                        Perjalanan
+                    </a>
+                    <a href="#biografi" data-i18n="navBiography" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-blue-700 dark:hover:text-amber-400">
+                        Kisah Lengkap
+                    </a>
+                    <a href="#karya-bisnis" data-i18n="navVentures" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-blue-700 dark:hover:text-amber-400">
+                        Karya & Bisnis
+                    </a>
+                    <a href="#inspirasi" data-i18n="navInspiration" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-blue-700 dark:hover:text-amber-400">
+                        Inspirasi
+                    </a>
+                </nav>
 
-        <!-- Controls: Language Switcher & Theme Toggle -->
-        <div class="flex items-center gap-2.5">
-          <!-- Language Toggle (ID / EN) -->
-          <div class="inline-flex items-center p-1 rounded-xl bg-ivory-200 dark:bg-obsidian-800 border border-stone-300/70 dark:border-slate-700" role="group" aria-label="Language Switcher">
-            <button id="btn-lang-id" onclick="setLanguage('id')" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all bg-amber-700 text-white shadow-sm">
-              ID
-            </button>
-            <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all text-stone-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white">
-              EN
-            </button>
-          </div>
+                <!-- Action Controls: Language Toggle & Theme Toggle & Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Bilingual Switcher (ID | EN) -->
+                    <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-inner" role="group" aria-label="Language Switcher">
+                        <button id="btn-lang-id" onclick="setLanguage('id')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all bg-blue-700 text-white shadow-sm">
+                            ID
+                        </button>
+                        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                            EN
+                        </button>
+                    </div>
 
-          <!-- Dark / Light Mode Toggle -->
-          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-ivory-200 dark:bg-obsidian-800 border border-stone-300/70 dark:border-slate-700 text-stone-700 dark:text-amber-400 hover:border-amber-700 dark:hover:border-amber-400 transition-all shadow-sm">
-            <i id="icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-            <i id="icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-          </button>
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-amber-400/20 dark:hover:bg-slate-700 shadow-sm focus:outline-none">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base w-4 h-4 flex items-center justify-center"></i>
+                    </button>
 
-          <!-- Mobile Menu Button -->
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-ivory-200 dark:bg-obsidian-800 border border-stone-300/70 dark:border-slate-700 text-stone-800 dark:text-slate-200">
-            <i data-lucide="menu" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-stone-200 dark:border-slate-800 space-y-2">
-        <a href="#biografi" onclick="toggleMobileMenu()" data-i18n="navStory" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200 dark:hover:bg-obsidian-800">Kisah & Biografi</a>
-        <a href="#linimasa" onclick="toggleMobileMenu()" data-i18n="navTimeline" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200 dark:hover:bg-obsidian-800">Linimasa</a>
-        <a href="#karya" onclick="toggleMobileMenu()" data-i18n="navWorks" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200 dark:hover:bg-obsidian-800">Karya & Fokus</a>
-        <a href="#inspirasi" onclick="toggleMobileMenu()" data-i18n="navInspire" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200 dark:hover:bg-obsidian-800">Manifesto</a>
-        <a href="#kontak" onclick="toggleMobileMenu()" data-i18n="navContact" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200 dark:hover:bg-obsidian-800">Kontak</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main id="top">
-
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-stone-200/80 dark:border-slate-800">
-      <!-- Subtle Decorative Background Grid -->
-      <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-15 bg-[radial-gradient(#B45309_1px,transparent_1px)] [background-size:24px_24px]"></div>
-
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
-          <!-- Left Editorial Column -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-700/10 dark:bg-amber-400/10 border border-amber-700/25 dark:border-amber-400/25 text-amber-800 dark:text-amber-300 text-xs font-semibold tracking-wider uppercase">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-              <span data-i18n="heroBadge">Biografi & Portofolio Resmi</span>
-            </div>
-
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 dark:text-white leading-[1.12]">
-              Sigid Khoironi, <span class="text-amber-700 dark:text-amber-400 italic">S.E.</span>
-            </h1>
-
-            <p data-i18n="heroHeadline" class="font-serif text-xl sm:text-2xl text-stone-700 dark:text-slate-200 leading-relaxed font-medium">
-              Dari Alumni SMK Muhammadiyah 01 Keling, Merantau ke Surabaya, Hingga Menjadi Pengusaha dan Pengembang Aplikasi Digital.
-            </p>
-
-            <p data-i18n="heroLead" class="text-base sm:text-lg text-stone-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan membangun kemandirian serta menghadirkan solusi nyata bagi masyarakat.
-            </p>
-
-            <!-- Editorial Quick Stats -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-2 max-w-xl mx-auto lg:mx-0">
-              <div class="p-3.5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800/80 border border-stone-200 dark:border-slate-700/80 shadow-sm">
-                <span class="block font-serif text-lg sm:text-xl font-bold text-amber-700 dark:text-amber-400">S.E.</span>
-                <span data-i18n="statEdu" class="text-xs text-stone-500 dark:text-slate-400">Sarjana Ekonomi Surabaya</span>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800/80 border border-stone-200 dark:border-slate-700/80 shadow-sm">
-                <span class="block font-serif text-lg sm:text-xl font-bold text-amber-700 dark:text-amber-400">IT & Apps</span>
-                <span data-i18n="statDev" class="text-xs text-stone-500 dark:text-slate-400">Pengembang Aplikasi Toko</span>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800/80 border border-stone-200 dark:border-slate-700/80 shadow-sm">
-                <span class="block font-serif text-lg sm:text-xl font-bold text-amber-700 dark:text-amber-400">SinarMart</span>
-                <span data-i18n="statBiz" class="text-xs text-stone-500 dark:text-slate-400">Owner Ritel Kelet, Jepara</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
-              <a href="#biografi" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-700 hover:bg-amber-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-obsidian-950 font-semibold text-sm shadow-md transition-all">
-                <span data-i18n="btnReadBio">Baca Kisah Lengkap</span>
-                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#karya" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-300 dark:border-slate-700 hover:border-amber-700 dark:hover:border-amber-400 text-stone-800 dark:text-slate-100 font-semibold text-sm transition-all">
-                <span data-i18n="btnExploreWorks">Eksplorasi Karya & Usaha</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Portrait Column (WPAP Image Framed in Classic-Modern Style) -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-full max-w-sm sm:max-w-md">
-              <!-- Outer Classic Architectural Frame -->
-              <div class="absolute -inset-3 rounded-3xl border-2 border-amber-700/35 dark:border-amber-400/35 rotate-2 pointer-events-none"></div>
-              <div class="absolute -inset-3 rounded-3xl border border-stone-400/40 dark:border-slate-600/40 -rotate-2 pointer-events-none"></div>
-              
-              <!-- Main Portrait Card -->
-              <div class="relative rounded-2xl overflow-hidden bg-ivory-50 dark:bg-obsidian-800 p-3 border border-stone-200 dark:border-slate-700 shadow-2xl">
-                <div class="relative rounded-xl overflow-hidden aspect-[4/4.3] bg-stone-200 dark:bg-slate-800">
-                  <img 
-                    src="RONI.jpg" 
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x650/B45309/FAF8F5?text=Sigid+Khoironi,+S.E.';" 
-                    alt="Potret WPAP Sigid Khoironi, S.E." 
-                    class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                  />
-                  <!-- Subtle Editorial Caption Overlay -->
-                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white">
-                    <p class="font-serif italic text-sm text-amber-300">"Teknologi & Kewirausahaan"</p>
-                    <p class="text-xs text-slate-200 mt-0.5">Kelet, Keling, Jepara • Surabaya</p>
-                  </div>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base w-4 h-4 flex items-center justify-center"></i>
+                    </button>
                 </div>
-              </div>
             </div>
-          </div>
-
         </div>
-      </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+            <a href="#beranda" onclick="closeMobileMenu()" data-i18n="navHome" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">Beranda</a>
+            <a href="#perjalanan" onclick="closeMobileMenu()" data-i18n="navJourney" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">Perjalanan</a>
+            <a href="#biografi" onclick="closeMobileMenu()" data-i18n="navBiography" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">Kisah Lengkap</a>
+            <a href="#karya-bisnis" onclick="closeMobileMenu()" data-i18n="navVentures" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">Karya & Bisnis</a>
+            <a href="#inspirasi" onclick="closeMobileMenu()" data-i18n="navInspiration" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800">Inspirasi</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 wpap-bg-light dark:wpap-bg-dark">
+        <!-- Decorative WPAP Geometric Accent Blobs -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-amber-400/20 dark:bg-amber-400/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-blue-600/15 dark:bg-cyan-500/15 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Narrative Intro & Highlights -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/20 dark:bg-amber-400/15 border border-amber-400/40 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                        <span data-i18n="heroBadge">Alumni Inspiratif SMK Muhammadiyah 01 Keling</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight leading-[1.18]">
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-purple-700 to-rose-600 dark:from-amber-400 dark:via-cyan-400 dark:to-rose-400 mb-2">
+                            SIGID KHOIRONI, S.E.
+                        </span>
+                        <span data-i18n="heroHeadline" class="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-slate-800 dark:text-slate-100 leading-snug block">
+                            Dari Alumni SMK Muhammadiyah 01 Keling, Merantau ke Surabaya, Hingga Menjadi Pengusaha dan Pengembang Aplikasi Digital
+                        </span>
+                    </h1>
+
+                    <!-- Lead Paragraph -->
+                    <p data-i18n="heroLead" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan Sigid Khoironi, S.E. — membuktikan bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang membuka jalan menuju masa depan yang lebih luas.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#biografi" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-700/25 hover:-translate-y-0.5">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span data-i18n="ctaReadStory">Baca Kisah Lengkap</span>
+                        </a>
+                        <a href="#perjalanan" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 font-bold text-sm sm:text-base shadow-sm hover:-translate-y-0.5">
+                            <i class="fa-solid fa-route text-amber-500"></i>
+                            <span data-i18n="ctaTimeline">Jejak Perjalanan</span>
+                        </a>
+                    </div>
+
+                    <!-- 4 Key Role Pills -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm text-left">
+                            <div class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-graduation-cap text-sm"></i>
+                            </div>
+                            <p data-i18n="role1Title" class="text-xs font-extrabold text-slate-900 dark:text-white">Sarjana Ekonomi</p>
+                            <p data-i18n="role1Sub" class="text-[11px] text-slate-500 dark:text-slate-400">Lulusan S1 Surabaya</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm text-left">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-chalkboard-user text-sm"></i>
+                            </div>
+                            <p data-i18n="role2Title" class="text-xs font-extrabold text-slate-900 dark:text-white">Tutor Komputer</p>
+                            <p data-i18n="role2Sub" class="text-[11px] text-slate-500 dark:text-slate-400">Pembimbing IT</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm text-left">
+                            <div class="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-400 flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-code text-sm"></i>
+                            </div>
+                            <p data-i18n="role3Title" class="text-xs font-extrabold text-slate-900 dark:text-white">App Developer</p>
+                            <p data-i18n="role3Sub" class="text-[11px] text-slate-500 dark:text-slate-400">Aplikasi Toko & Usaha</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm text-left">
+                            <div class="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-store text-sm"></i>
+                            </div>
+                            <p data-i18n="role4Title" class="text-xs font-extrabold text-slate-900 dark:text-white">Owner SinarMart</p>
+                            <p data-i18n="role4Sub" class="text-[11px] text-slate-500 dark:text-slate-400">Kelet, Jepara</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: WPAP Portrait Card (RONI.jpg) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md animate-float">
+                        <!-- Multi-color WPAP Ambient Glow -->
+                        <div class="absolute -inset-2 rounded-[2rem] wpap-ring opacity-75 blur-xl"></div>
+                        
+                        <!-- Main Frame -->
+                        <div class="relative rounded-[2rem] p-2 wpap-ring shadow-2xl">
+                            <div class="relative rounded-[1.65rem] overflow-hidden bg-slate-900">
+                                <img src="RONI.jpg" 
+                                     alt="Potret WPAP Sigid Khoironi, S.E." 
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x650/1E293B/FACC15?text=Sigid+Khoironi,+S.E.';"
+                                     class="w-full h-auto aspect-[4/4.3] object-cover object-top">
+                                
+                                <!-- Gradient Overlay & Floating Profile Info Card -->
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent pt-16 pb-5 px-5">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div>
+                                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider mb-1">
+                                                Jepara • Surabaya
+                                            </span>
+                                            <h2 class="font-display font-extrabold text-lg sm:text-xl text-white">
+                                                Sigid Khoironi, S.E.
+                                            </h2>
+                                            <p data-i18n="photoCaption" class="text-xs text-slate-300 font-medium">
+                                                Owner SinarMart Kelet & Pengembang Aplikasi Digital
+                                            </p>
+                                        </div>
+                                        <!-- Mini Logo Emblem inside Card -->
+                                        <div class="w-12 h-12 rounded-full p-0.5 bg-amber-400 shrink-0 shadow-lg">
+                                            <img src="LOGO.png" 
+                                                 alt="Logo Emblem" 
+                                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/FACC15/0F172A?text=SK';"
+                                                 class="w-full h-full object-cover rounded-full bg-white">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </section>
 
-    <!-- BIOGRAPHY & INTERACTIVE CHAPTERS SECTION -->
-    <section id="biografi" class="py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header -->
-        <div class="max-w-3xl mx-auto text-center mb-16">
-          <span data-i18n="bioEyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
-            Catatan Perjalanan Hidup
-          </span>
-          <h2 data-i18n="bioTitle" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 dark:text-white mt-3">
-            Lima Babak Ketekunan & Karya
-          </h2>
-          <div class="w-20 h-0.5 bg-amber-700 dark:bg-amber-400 mx-auto my-5"></div>
-          <p data-i18n="bioIntro" class="text-stone-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
-            Tidak semua perjalanan menuju kesuksesan dimulai dari kemudahan. Kisah Sigid Khoironi adalah bukti bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang dapat membuka jalan menuju masa depan yang luas.
-          </p>
-        </div>
-
-        <!-- Interactive Chapter Selector Tabs + Editorial Reader -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          <!-- Left Column: Official Biography & Portfolio Photo Card (RONI_2.jpg) + Chapter Navigation -->
-          <div class="lg:col-span-5 space-y-6">
-            <!-- Official Biography & Portfolio Framed Portrait Card -->
-            <div class="rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700/90 p-4 shadow-lg">
-              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-200 dark:bg-slate-800">
-                <img 
-                  src="RONI_2.jpg" 
-                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/B45309/FAF8F5?text=Biografi+%26+Portofolio+Resmi';" 
-                  alt="Biografi & Portofolio Resmi - Sigid Khoironi, S.E." 
-                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                />
-                <div class="absolute top-3 left-3">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-amber-400/40 text-amber-300 text-[11px] font-semibold tracking-wider uppercase shadow">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span data-i18n="heroBadge">Biografi & Portofolio Resmi</span>
-                  </span>
-                </div>
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white">
-                  <p class="font-serif font-bold text-base text-white">Sigid Khoironi, S.E.</p>
-                  <p data-i18n="bioCardCaption" class="text-xs text-amber-200/90 mt-0.5">Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart & Pengembang Aplikasi</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chapter Navigation List -->
-            <div class="space-y-3" id="chapter-tabs">
-              <!-- Rendered dynamically via JS for seamless bilingual switching -->
-            </div>
-          </div>
-
-          <!-- Active Chapter Editorial Reader (Right 7 Cols) -->
-          <div class="lg:col-span-7">
-            <article id="chapter-content-card" class="rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700/90 p-7 sm:p-10 shadow-xl transition-all duration-300">
-              <div class="flex items-center justify-between border-b border-stone-200 dark:border-slate-700 pb-5 mb-6">
-                <span id="chapter-roman" class="font-serif italic text-2xl sm:text-3xl font-bold text-amber-700 dark:text-amber-400">Bab I</span>
-                <span id="chapter-location" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-ivory-200 dark:bg-obsidian-900 text-stone-700 dark:text-slate-300">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-700 dark:text-amber-400"></i>
-                  <span>Keling, Jepara</span>
+    <!-- ==================== INTERACTIVE JOURNEY TIMELINE ==================== -->
+    <section id="perjalanan" class="py-16 sm:py-24 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span data-i18n="timelineTag" class="inline-block px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-cyan-400 font-bold text-xs uppercase tracking-wider mb-3">
+                    Jejak Langkah & Transformasi
                 </span>
-              </div>
-
-              <h3 id="chapter-title" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white leading-snug mb-6">
-                Berawal dari SMK Muhammadiyah 01 Keling, Jepara
-              </h3>
-
-              <div id="chapter-body" class="space-y-4 text-stone-700 dark:text-slate-300 text-base leading-relaxed">
-                <!-- Paragraphs injected via JS -->
-              </div>
-
-              <!-- Highlight Takeaway Box inside Reader -->
-              <div class="mt-8 p-5 rounded-2xl bg-ivory-200/70 dark:bg-obsidian-900/80 border-l-4 border-amber-700 dark:border-amber-400">
-                <p id="chapter-highlight" class="font-serif italic text-stone-800 dark:text-slate-200 text-sm sm:text-base">
-                  "Pendidikan kejuruan menjadi fondasi awal membangun bekal pengetahuan, kedisiplinan, dan tekad untuk melangkah lebih jauh."
+                <h2 data-i18n="timelineTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mb-4">
+                    Fase Perjalanan Hidup & Karier
+                </h2>
+                <p data-i18n="timelineDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                    Dari bangku sekolah kejuruan di Keling hingga merantau ke kota pahlawan dan kembali membangun ekonomi daerah.
                 </p>
-              </div>
-
-              <!-- Next / Prev Chapter Controls -->
-              <div class="flex items-center justify-between mt-8 pt-6 border-t border-stone-200 dark:border-slate-700">
-                <button onclick="prevChapter()" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
-                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  <span data-i18n="btnPrevChapter">Bab Sebelumnya</span>
-                </button>
-                <span id="chapter-counter" class="text-xs font-mono text-stone-400 dark:text-slate-500">1 / 5</span>
-                <button onclick="nextChapter()" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline transition-colors">
-                  <span data-i18n="btnNextChapter">Bab Selanjutnya</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- TIMELINE SECTION -->
-    <section id="linimasa" class="py-20 sm:py-28 bg-ivory-200/50 dark:bg-obsidian-950/60 border-y border-stone-200/80 dark:border-slate-800">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <span data-i18n="timeEyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
-            Jejak Langkah & Dedikasi
-          </span>
-          <h2 data-i18n="timeTitle" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-3">
-            Linimasa Pendidikan & Karier
-          </h2>
-        </div>
-
-        <!-- Vertical Classic Timeline -->
-        <div id="timeline-container" class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-amber-700/20 before:via-amber-700 dark:before:via-amber-400 before:to-amber-700/20">
-          <!-- Timeline Items rendered via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- CORE PILLARS & DIGITAL WORKS SECTION -->
-    <section id="karya" class="py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div class="max-w-2xl">
-            <span data-i18n="worksEyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
-              Kompetensi & Kontribusi Nyata
-            </span>
-            <h2 data-i18n="worksTitle" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-3">
-              Pilar Keahlian & Karya Digital
-            </h2>
-          </div>
-          <p data-i18n="worksSubtitle" class="text-stone-600 dark:text-slate-300 text-sm sm:text-base max-w-md">
-            Perpaduan antara pemahaman manajemen bisnis ritel dan kemampuan merancang sistem aplikasi digital secara mandiri.
-          </p>
-        </div>
-
-        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <!-- Pillar cards rendered dynamically via JS -->
-        </div>
-
-        <!-- Spotlight Banner: SinarMart Kelet & Aplikasi Toko -->
-        <div class="mt-12 rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 p-8 sm:p-10 shadow-lg">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-4">
-              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                <span data-i18n="spotlightTag">Sinergi Bisnis & Teknologi</span>
-              </div>
-              <h3 data-i18n="spotlightTitle" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">
-                SinarMart Kelet & Ekosistem Aplikasi Usaha
-              </h3>
-              <p data-i18n="spotlightDesc" class="text-stone-600 dark:text-slate-300 leading-relaxed">
-                Kembali ke daerah asal di Kelet, Jepara untuk mendirikan SinarMart bukan sekadar membuka usaha ritel, melainkan menerapkan seluruh pengalaman manajerial perusahaan besar dan sistem aplikasi toko buatan sendiri untuk melayani masyarakat secara lebih cepat, rapi, dan modern.
-              </p>
             </div>
-            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <div class="p-4 rounded-2xl bg-ivory-100 dark:bg-obsidian-900 border border-stone-200 dark:border-slate-700 flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-amber-700/15 dark:bg-amber-400/15 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="store" class="w-5 h-5"></i>
+
+            <!-- 5-Step Responsive Timeline Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Step 1 -->
+                <div class="group relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-400 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 font-display font-extrabold flex items-center justify-center shadow-md">01</span>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-400/15 px-2.5 py-1 rounded-lg">Keling, Jepara</span>
+                    </div>
+                    <h3 data-i18n="step1Title" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                        SMK Muhammadiyah 01 Keling
+                    </h3>
+                    <p data-i18n="step1Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Fondasi awal pendidikan kejuruan, kedisiplinan, serta tumbuhnya tekad untuk melangkah lebih jauh meraih masa depan.
+                    </p>
                 </div>
-                <div>
-                  <h4 class="font-bold text-sm text-stone-900 dark:text-white">SinarMart Kelet</h4>
-                  <p data-i18n="spotStoreSub" class="text-xs text-stone-500 dark:text-slate-400">Keling, Kabupaten Jepara</p>
+
+                <!-- Step 2 -->
+                <div class="group relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-cyan-400 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-blue-700 text-white font-display font-extrabold flex items-center justify-center shadow-md">02</span>
+                        <span class="text-xs font-bold text-blue-700 dark:text-cyan-400 bg-blue-500/15 px-2.5 py-1 rounded-lg">Surabaya</span>
+                    </div>
+                    <h3 data-i18n="step2Title" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                        Merantau, S1 Ekonomi & Tutor IT
+                    </h3>
+                    <p data-i18n="step2Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Menyelesaikan gelar Sarjana Ekonomi (S.E.) di Surabaya sekaligus menjadi tutor pembimbing di lembaga komputer.
+                    </p>
                 </div>
-              </div>
-              <div class="p-4 rounded-2xl bg-ivory-100 dark:bg-obsidian-900 border border-stone-200 dark:border-slate-700 flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-amber-700/15 dark:bg-amber-400/15 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="cpu" class="w-5 h-5"></i>
+
+                <!-- Step 3 -->
+                <div class="group relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-400 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-purple-700 text-white font-display font-extrabold flex items-center justify-center shadow-md">03</span>
+                        <span class="text-xs font-bold text-purple-700 dark:text-purple-400 bg-purple-500/15 px-2.5 py-1 rounded-lg">Otodidak IT</span>
+                    </div>
+                    <h3 data-i18n="step3Title" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                        Pengembang Aplikasi Digital
+                    </h3>
+                    <p data-i18n="step3Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Belajar pemrograman secara mandiri hingga melahirkan karya aplikasi toko dan berbagai sistem solusi usaha.
+                    </p>
                 </div>
-                <div>
-                  <h4 data-i18n="spotAppTitle" class="font-bold text-sm text-stone-900 dark:text-white">Sistem POS & Manajemen Toko</h4>
-                  <p data-i18n="spotAppSub" class="text-xs text-stone-500 dark:text-slate-400">Solusi Digital Praktis & Efisien</p>
+
+                <!-- Step 4 -->
+                <div class="group relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-400 shadow-sm hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-cyan-600 text-white font-display font-extrabold flex items-center justify-center shadow-md">04</span>
+                        <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400 bg-cyan-500/15 px-2.5 py-1 rounded-lg">Nasional</span>
+                    </div>
+                    <h3 data-i18n="step4Title" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                        Pengalaman Perusahaan Besar
+                    </h3>
+                    <p data-i18n="step4Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Menempa profesionalisme, manajemen operasional, dan budaya kerja di berbagai perusahaan besar di Indonesia.
+                    </p>
                 </div>
-              </div>
+
+                <!-- Step 5 -->
+                <div class="group relative p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 dark:hover:border-rose-400 shadow-sm hover:shadow-xl hover:-translate-y-1 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-rose-600 text-white font-display font-extrabold flex items-center justify-center shadow-md">05</span>
+                        <span class="text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/15 px-2.5 py-1 rounded-lg">Kelet, Jepara</span>
+                    </div>
+                    <h3 data-i18n="step5Title" class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                        Owner SinarMart Kelet
+                    </h3>
+                    <p data-i18n="step5Desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Kembali ke daerah asal untuk membangun usaha SinarMart dengan memadukan pengalaman bisnis dan teknologi.
+                    </p>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- INSPIRATIONAL MANIFESTO SECTION -->
-    <section id="inspirasi" class="py-20 sm:py-28 bg-stone-900 dark:bg-obsidian-950 text-ivory-100 relative overflow-hidden">
-      <!-- Subtle Gold Frame Accent -->
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-400 mb-6">
-          <i data-lucide="quote" class="w-6 h-6"></i>
+    <!-- ==================== COMPLETE EDITORIAL BIOGRAPHY SECTION ==================== -->
+    <section id="biografi" class="py-16 sm:py-24 wpap-bg-light dark:wpap-bg-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span data-i18n="bioTag" class="inline-block px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-3">
+                    Artikel Biografi Lengkap
+                </span>
+                <h2 data-i18n="bioTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mb-4">
+                    Kisah Perjalanan & Dedikasi Sigid Khoironi, S.E.
+                </h2>
+                <p data-i18n="bioSubtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                    Dokumentasi inspiratif perjalanan pendidikan, perantauan, penguasaan teknologi informasi, hingga kewirausahaan.
+                </p>
+            </div>
+
+            <!-- Prologue Card -->
+            <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-blue-900 via-slate-900 to-indigo-950 text-white shadow-xl border border-blue-700/40 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-amber-400/15 rounded-full blur-2xl"></div>
+                <p data-i18n="prologueP1" class="text-base sm:text-lg font-semibold text-amber-300 mb-4 leading-relaxed">
+                    Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan Sigid Khoironi, S.E.
+                </p>
+                <p data-i18n="prologueP2" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Tidak semua perjalanan menuju kesuksesan dimulai dari kemudahan. Ada yang harus meninggalkan kampung halaman, merantau ke kota besar, berjuang menyelesaikan pendidikan, bekerja, belajar secara mandiri, dan terus mengembangkan kemampuan di tengah berbagai tantangan kehidupan. Kisah perjalanan Sigid Khoironi menjadi salah satu gambaran bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang dapat membuka jalan menuju masa depan yang lebih luas.
+                </p>
+            </div>
+
+            <!-- Chapter Cards Container -->
+            <div class="space-y-8">
+                
+                <!-- Chapter 1 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <h3 data-i18n="ch1Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Berawal dari SMK Muhammadiyah 01 Keling, Jepara
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch1P1">Sigid Khoironi merupakan salah satu alumni SMK Muhammadiyah 01 Keling, Kabupaten Jepara. Pendidikan kejuruan menjadi salah satu fondasi awal dalam perjalanan hidupnya. Dari lingkungan pendidikan tersebut, ia mulai membangun bekal pengetahuan, kedisiplinan, dan semangat untuk terus mengembangkan diri.</p>
+                        <p data-i18n="ch1P2">Setelah menyelesaikan pendidikan di SMK Muhammadiyah 01 Keling, Sigid tidak berhenti pada pencapaian pendidikan menengah. Ia memiliki keinginan untuk melanjutkan pendidikan ke jenjang yang lebih tinggi sekaligus mencari pengalaman dan kesempatan yang lebih luas.</p>
+                        <p data-i18n="ch1P3">Pilihan untuk merantau ke Surabaya menjadi salah satu langkah penting dalam kehidupannya. Kota besar dengan berbagai dinamika pendidikan, pekerjaan, dan perkembangan teknologi menjadi tempat baginya untuk menempa kemampuan dan memperluas wawasan.</p>
+                    </div>
+                </article>
+
+                <!-- Chapter 2 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 data-i18n="ch2Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Merantau ke Surabaya dan Menyelesaikan Pendidikan Sarjana
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch2P1">Di Surabaya, Sigid melanjutkan pendidikan hingga berhasil menyelesaikan jenjang Strata 1 (S1) dan memperoleh gelar Sarjana Ekonomi (S.E.).</p>
+                        <p data-i18n="ch2P2">Menjalani kehidupan sebagai perantau sekaligus mahasiswa tentu bukan perkara sederhana. Dibutuhkan kemampuan mengatur waktu, menjaga semangat, dan membangun kemandirian agar pendidikan dapat diselesaikan dengan baik.</p>
+                        <p data-i18n="ch2P3">Namun, perjalanan pendidikannya tidak hanya diisi dengan kegiatan perkuliahan. Ia juga memanfaatkan waktu dan kesempatan untuk mengembangkan kemampuan di bidang teknologi informasi, khususnya komputer dan dunia digital.</p>
+                        <p data-i18n="ch2P4">Menariknya, di tengah kesibukan kuliah, Sigid juga memiliki kesempatan untuk berkontribusi di salah satu lembaga komputer di Surabaya sebagai tutor atau pembimbing. Dalam kegiatan tersebut, ia membantu membimbing peserta dalam mempelajari komputer dan berbagai keterampilan yang berkaitan dengan teknologi informasi.</p>
+                        <p data-i18n="ch2P5">Pengalaman ini menjadi bagian penting dalam perjalanan pengembangan dirinya. Selain memperdalam pengetahuan, ia juga belajar bagaimana menyampaikan ilmu, membimbing orang lain, dan memahami kebutuhan pengguna teknologi.</p>
+                        <p data-i18n="ch2P6" class="font-semibold text-blue-700 dark:text-amber-400">Ada satu hal yang kemudian semakin kuat dalam dirinya: kecintaan terhadap dunia IT.</p>
+                    </div>
+                </article>
+
+                <!-- Chapter 3 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 data-i18n="ch3Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Kecintaan terhadap IT dan Semangat Belajar Otodidak
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch3P1">Bagi sebagian orang, teknologi informasi mungkin hanya sebatas alat untuk bekerja atau menjalankan aktivitas sehari-hari. Namun, bagi Sigid, dunia IT merupakan bidang yang memiliki tantangan sekaligus peluang besar untuk terus dikembangkan.</p>
+                        <p data-i18n="ch3P2">Ketertarikannya terhadap teknologi tidak berhenti pada kemampuan mengoperasikan komputer. Ia mulai mendalami bagaimana sebuah aplikasi dibuat, bagaimana sistem bekerja, bagaimana sebuah program dirancang, dan bagaimana teknologi dapat membantu menyelesaikan berbagai persoalan dalam kehidupan maupun kegiatan usaha.</p>
+                        <p data-i18n="ch3P3">Dengan semangat belajar secara otodidak, ia terus mengembangkan kemampuannya. Belajar tidak selalu harus menunggu ruang kelas, jadwal pelatihan, atau instruktur. Baginya, rasa ingin tahu, kemauan mencoba, dan keberanian menghadapi kesalahan merupakan bagian dari proses pembelajaran.</p>
+                        <p data-i18n="ch3P4">Dari proses tersebut, ia mulai menekuni bidang pembuatan dan perancangan aplikasi. Ia mengembangkan sejumlah karya aplikasi, termasuk aplikasi toko dan berbagai sistem yang berkaitan dengan kebutuhan usaha.</p>
+                        <p data-i18n="ch3P5">Pengalaman membuat aplikasi memberikan pemahaman bahwa teknologi bukan sekadar sesuatu yang terlihat canggih, tetapi harus memiliki manfaat nyata. Sebuah aplikasi harus mampu membantu pekerjaan, mempermudah pengelolaan, mempercepat pelayanan, dan memberikan solusi bagi penggunanya.</p>
+                    </div>
+                </article>
+
+                <!-- Chapter 4 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 data-i18n="ch4Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Pengalaman di Berbagai Perusahaan Besar
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch4P1">Sebelum kemudian dikenal sebagai pemilik usaha SinarMart di Kelet, Jepara, Sigid juga telah melewati perjalanan profesional dengan pengalaman bekerja di beberapa perusahaan besar di sejumlah daerah di Indonesia.</p>
+                        <p data-i18n="ch4P2">Pengalaman tersebut menjadi bagian dari proses pembentukan karakter dan kemampuan profesionalnya. Bekerja di lingkungan perusahaan memberikan kesempatan untuk mengenal berbagai pola kerja, budaya organisasi, tanggung jawab, manajemen, serta dinamika dunia usaha.</p>
+                        <p data-i18n="ch4P3">Pengalaman berpindah lingkungan dan berinteraksi dengan berbagai sistem pekerjaan tentu memberikan wawasan yang lebih luas. Ia dapat melihat bagaimana sebuah perusahaan menjalankan operasional, mengelola pekerjaan, melayani pelanggan, serta memanfaatkan sumber daya untuk mencapai tujuan.</p>
+                        <p data-i18n="ch4P4">Berbagai pengalaman tersebut menjadi bekal yang berharga ketika akhirnya ia mengambil langkah untuk menekuni dunia usaha secara lebih mandiri. Perjalanan profesionalnya menunjukkan bahwa pengalaman kerja bukan hanya tentang mendapatkan penghasilan, tetapi juga tentang mengumpulkan pengetahuan, membangun kedisiplinan, memahami persoalan, dan mempersiapkan diri untuk menghadapi tantangan berikutnya.</p>
+                    </div>
+                </article>
+
+                <!-- Chapter 5 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shop"></i>
+                        </div>
+                        <h3 data-i18n="ch5Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            SinarMart Kelet: Mengembangkan Usaha dari Pengalaman
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch5P1">Salah satu perjalanan yang kemudian dijalani Sigid adalah menjadi owner SinarMart di Kelet, Kabupaten Jepara.</p>
+                        <p data-i18n="ch5P2">Kehadiran SinarMart menjadi bagian dari kiprahnya dalam dunia usaha. Setelah melalui berbagai pengalaman pendidikan, pekerjaan, dan pengembangan kemampuan di bidang teknologi, ia kemudian menekuni kegiatan bisnis yang lebih dekat dengan kebutuhan masyarakat.</p>
+                        <p data-i18n="ch5P3">Menjalankan usaha tentu memiliki tantangan tersendiri. Dunia bisnis membutuhkan ketekunan, kemampuan membaca kebutuhan konsumen, pengelolaan operasional, pelayanan, dan kemampuan beradaptasi terhadap perubahan. Pengalaman yang diperoleh dari dunia kerja maupun ketertarikannya terhadap teknologi menjadi bekal dalam menjalankan aktivitas usaha.</p>
+                        <p data-i18n="ch5P4">Menarik untuk melihat bagaimana perjalanan seseorang yang dahulu merantau untuk kuliah dan mengembangkan kemampuan, kemudian kembali membangun aktivitas usaha di daerah asalnya. Hal ini menjadi gambaran bahwa pengalaman yang diperoleh di luar daerah dapat menjadi modal untuk mengembangkan potensi ekonomi di lingkungan sendiri.</p>
+                    </div>
+                </article>
+
+                <!-- Chapter 6 -->
+                <article class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 data-i18n="ch6Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Teknologi, Kewirausahaan, dan Masa Depan Digital
+                        </h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch6P1">Salah satu hal yang menarik dari perjalanan Sigid Khoironi adalah perpaduan antara pengalaman pendidikan, dunia kerja, kewirausahaan, dan kecintaannya terhadap teknologi informasi.</p>
+                        <p data-i18n="ch6P2">Ia tidak hanya tertarik menggunakan teknologi, tetapi juga mempelajari bagaimana menciptakan teknologi melalui aplikasi yang dikembangkan secara mandiri. Karya aplikasi toko dan berbagai aplikasi lainnya menjadi bagian dari proses pengembangan kemampuannya.</p>
+                        <p data-i18n="ch6P3">Di tengah perkembangan dunia digital yang semakin cepat, kemampuan memahami teknologi menjadi salah satu modal penting. Dunia usaha membutuhkan sistem yang semakin efektif, pelayanan yang semakin cepat, dan pengelolaan informasi yang semakin baik. Pengalaman seseorang yang memahami dunia usaha sekaligus memiliki ketertarikan terhadap pengembangan aplikasi tentu memiliki ruang untuk terus berkembang. Teknologi dapat menjadi jembatan antara kebutuhan masyarakat dan berbagai solusi yang dapat diciptakan melalui kreativitas manusia.</p>
+                    </div>
+                </article>
+
+            </div>
         </div>
-
-        <span data-i18n="quoteEyebrow" class="block text-xs font-bold uppercase tracking-[0.25em] text-amber-400 mb-4">
-          Pesan Untuk Pelajar & Generasi Muda SMK
-        </span>
-
-        <blockquote data-i18n="quoteMain" class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-semibold leading-snug text-white">
-          “Jangan hanya menjadi pengguna teknologi. Belajarlah untuk memahami, mengembangkan, dan menciptakan teknologi.”
-        </blockquote>
-
-        <div class="w-24 h-0.5 bg-amber-400/70 mx-auto my-8"></div>
-
-        <p data-i18n="quoteBody" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-          Pendidikan di SMK bukanlah batas akhir untuk meraih cita-cita. Masa depan tidak hanya dimiliki oleh mereka yang memiliki gelar tinggi, tetapi oleh mereka yang mau terus belajar, berani mencoba, dan mampu menghasilkan karya yang bermanfaat bagi masyarakat.
-        </p>
-
-        <div class="inline-block px-6 py-3 rounded-2xl bg-white/5 border border-white/10">
-          <p data-i18n="quoteMotto" class="font-serif italic text-amber-300 text-base sm:text-lg">
-            “Belajar dari pengalaman, berkembang dengan pengetahuan, dan berkarya untuk masa depan.”
-          </p>
-          <p class="text-xs uppercase tracking-widest text-slate-400 mt-1.5 font-semibold">
-            — Sigid Khoironi, S.E.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- CONTACT & COLLABORATION SECTION -->
-    <section id="kontak" class="py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          <!-- Contact Info -->
-          <div class="lg:col-span-5 space-y-6">
-            <span data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
-              Silaturahmi & Kolaborasi
-            </span>
-            <h2 data-i18n="contactTitle" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white">
-              Mari Terhubung & Berdiskusi
-            </h2>
-            <p data-i18n="contactDesc" class="text-stone-600 dark:text-slate-300 leading-relaxed">
-              Terbuka untuk diskusi seputar pengembangan aplikasi usaha, kewirausahaan ritel, maupun berbagi motivasi bagi pelajar dan alumni SMK.
-            </p>
+    <!-- ==================== PILLARS OF VENTURES & DIGITAL WORKS ==================== -->
+    <section id="karya-bisnis" class="py-16 sm:py-24 bg-white dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span data-i18n="pillarsTag" class="inline-block px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-bold text-xs uppercase tracking-wider mb-3">
+                    Sinergi Bisnis & Teknologi
+                </span>
+                <h2 data-i18n="pillarsTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mb-4">
+                    Pilar Keahlian, Karya & Kontribusi
+                </h2>
+                <p data-i18n="pillarsDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                    Perpaduan harmonis antara ilmu ekonomi, manajemen perusahaan, pengembangan perangkat lunak, dan kewirausahaan ritel.
+                </p>
+            </div>
 
-            <div class="space-y-4 pt-2">
-              <!-- WhatsApp Direct Card -->
-              <a href="https://wa.me/6281326478005" target="_blank" rel="noopener noreferrer" id="contact-wa-link" class="flex items-start gap-4 p-4 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 hover:border-emerald-600 dark:hover:border-emerald-400 transition-all group shadow-sm">
-                <div class="w-10 h-10 rounded-xl bg-emerald-600/10 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <i data-lucide="message-circle" class="w-5 h-5"></i>
-                </div>
-                <div class="flex-1">
-                  <div class="flex items-center justify-between">
-                    <h4 data-i18n="contactWaLabel" class="font-bold text-sm text-stone-900 dark:text-white">WhatsApp Resmi</h4>
-                    <span data-i18n="contactWaBadge" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                      Chat Langsung <i data-lucide="external-link" class="w-3 h-3"></i>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: SinarMart Kelet -->
+                <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-md mb-5">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h3 data-i18n="pillar1Title" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+                            SinarMart Kelet
+                        </h3>
+                        <p data-i18n="pillar1Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            Usaha ritel yang melayani kebutuhan masyarakat di Kelet, Kabupaten Jepara dengan manajemen operasional modern dan berorientasi pada kepuasan pelanggan.
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400">
+                        <i class="fa-solid fa-location-dot"></i> Kelet, Jepara
                     </span>
-                  </div>
-                  <p class="text-sm font-semibold text-stone-800 dark:text-slate-200 mt-0.5">+62 813-2647-8005</p>
                 </div>
-              </a>
 
-              <!-- Complete Address & Google Maps Card -->
-              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 shadow-sm">
-                <div class="w-10 h-10 rounded-xl bg-amber-700/10 dark:bg-amber-400/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <!-- Card 2: Digital App Development -->
+                <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-600 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xl shadow-md mb-5">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <h3 data-i18n="pillar2Title" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+                            Aplikasi Toko & Sistem Usaha
+                        </h3>
+                        <p data-i18n="pillar2Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            Merancang dan membangun perangkat lunak kasir, manajemen inventaris toko, dan sistem informasi untuk mempercepat pelayanan serta efisiensi bisnis.
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-cyan-400">
+                        <i class="fa-solid fa-code"></i> Custom Business Software
+                    </span>
                 </div>
-                <div class="flex-1">
-                  <h4 data-i18n="contactLocLabel" class="font-bold text-sm text-stone-900 dark:text-white">Alamat Lengkap & Lokasi Usaha</h4>
-                  <p class="text-sm text-stone-600 dark:text-slate-300 mt-0.5 leading-relaxed">
-                    Kelet RT 7 RW 23, Kec. Keling, Kabupaten Jepara, Jawa Tengah, Indonesia
-                  </p>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Kelet+RT+7+RW+23+Keling+Jepara+Jawa+Tengah+Indonesia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline mt-2">
-                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="contactMapsBtn">Buka di Google Maps</span>
-                  </a>
-                </div>
-              </div>
 
-              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 shadow-sm">
-                <div class="w-10 h-10 rounded-xl bg-amber-700/10 dark:bg-amber-400/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                <!-- Card 3: IT Education & Mentoring -->
+                <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-xl shadow-md mb-5">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h3 data-i18n="pillar3Title" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+                            Edukasi & Mentoring IT
+                        </h3>
+                        <p data-i18n="pillar3Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            Berpengalaman membimbing peserta didik di lembaga komputer Surabaya dalam menguasai keterampilan komputer praktis dan pemecahan masalah digital.
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                        <i class="fa-solid fa-chalkboard"></i> Computer Tutor Surabaya
+                    </span>
                 </div>
-                <div>
-                  <h4 data-i18n="contactAlmLabel" class="font-bold text-sm text-stone-900 dark:text-white">Jejak Almamater</h4>
-                  <p data-i18n="contactAlmVal" class="text-sm text-stone-600 dark:text-slate-300 mt-0.5">Alumni SMK Muhammadiyah 01 Keling & Sarjana Ekonomi (S.E.) Surabaya</p>
+
+                <!-- Card 4: Corporate & Economics -->
+                <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-600 shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md mb-5">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 data-i18n="pillar4Title" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+                            Manajemen & Ekonomi (S.E.)
+                        </h3>
+                        <p data-i18n="pillar4Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                            Bekal gelar Sarjana Ekonomi dan pengalaman bekerja di perusahaan besar nasional membentuk ketajaman analisis bisnis dan tata kelola yang disiplin.
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 dark:text-purple-400">
+                        <i class="fa-solid fa-briefcase"></i> Corporate & Retail Strategy
+                    </span>
                 </div>
-              </div>
             </div>
-          </div>
-
-          <!-- Interactive Message Form -->
-          <div class="lg:col-span-7">
-            <div class="rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 p-7 sm:p-9 shadow-lg">
-              <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label data-i18n="formNameLabel" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-slate-300 mb-2">Nama Lengkap</label>
-                    <input type="text" required id="input-name" placeholder="Contoh: Ahmad Fauzi" class="w-full px-4 py-3 rounded-xl bg-ivory-100 dark:bg-obsidian-900 border border-stone-300 dark:border-slate-700 text-stone-900 dark:text-white focus:outline-none focus:border-amber-700 dark:focus:border-amber-400 transition-colors text-sm" />
-                  </div>
-                  <div>
-                    <label data-i18n="formTopicLabel" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-slate-300 mb-2">Topik Diskusi</label>
-                    <select id="input-topic" class="w-full px-4 py-3 rounded-xl bg-ivory-100 dark:bg-obsidian-900 border border-stone-300 dark:border-slate-700 text-stone-900 dark:text-white focus:outline-none focus:border-amber-700 dark:focus:border-amber-400 transition-colors text-sm">
-                      <option value="app" data-i18n="optApp">Pengembangan Aplikasi Digital / POS</option>
-                      <option value="biz" data-i18n="optBiz">SinarMart Kelet & Kemitraan Ritel</option>
-                      <option value="edu" data-i18n="optEdu">Kolaborasi & Edukasi / Motivasi SMK</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label data-i18n="formMsgLabel" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-slate-300 mb-2">Pesan Anda</label>
-                  <textarea rows="4" required id="input-message" placeholder="Tuliskan pesan, pertanyaan, atau ajakan kolaborasi Anda..." class="w-full px-4 py-3 rounded-xl bg-ivory-100 dark:bg-obsidian-900 border border-stone-300 dark:border-slate-700 text-stone-900 dark:text-white focus:outline-none focus:border-amber-700 dark:focus:border-amber-400 transition-colors text-sm"></textarea>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-sm shadow-md transition-all">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span data-i18n="btnSendMsg">Kirim via WhatsApp</span>
-                  </button>
-                  <span class="text-xs text-stone-500 dark:text-slate-400 font-medium">
-                    +62 813-2647-8005
-                  </span>
-                </div>
-
-                <!-- Custom Feedback Message Box (No alert()) -->
-                <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-sm font-medium flex items-center gap-3">
-                  <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
-                  <span id="form-feedback-text">Mengarahkan ke WhatsApp Sigid Khoironi, S.E. (+62 813-2647-8005)...</span>
-                </div>
-              </form>
-            </div>
-          </div>
-
         </div>
-      </div>
     </section>
 
-  </main>
+    <!-- ==================== INSPIRATION FOR YOUTH & ALUMNI SECTION ==================== -->
+    <section id="inspirasi" class="py-16 sm:py-24 wpap-bg-light dark:wpap-bg-dark border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Card A: Menjadi Inspirasi bagi Generasi Muda -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-800 dark:text-amber-300 text-xs font-bold mb-4">
+                        <i class="fa-solid fa-fire"></i>
+                        <span data-i18n="youthBadge">Pesan untuk Pelajar & Alumni SMK</span>
+                    </div>
+                    <h3 data-i18n="ch7Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-4">
+                        Menjadi Inspirasi bagi Generasi Muda
+                    </h3>
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p data-i18n="ch7P1">Kisah Sigid Khoironi memiliki pesan penting bagi generasi muda, khususnya para pelajar dan alumni SMK. Bahwa pendidikan di SMK bukanlah batas akhir untuk meraih cita-cita. Lulusan SMK memiliki kesempatan yang sama untuk melanjutkan pendidikan ke perguruan tinggi, bekerja di berbagai perusahaan, membangun usaha, bahkan menjadi pengembang teknologi.</p>
+                        <p data-i18n="ch7P2">Latar belakang pendidikan kejuruan dapat menjadi titik awal untuk membangun perjalanan yang lebih panjang. Hal yang tidak kalah penting adalah kemauan untuk terus belajar. Dunia teknologi berkembang sangat cepat. Apa yang dipelajari hari ini mungkin akan mengalami perubahan pada masa mendatang. Karena itu, kemampuan beradaptasi dan belajar secara mandiri menjadi modal yang sangat berharga.</p>
+                        <p data-i18n="ch7P3">Perjalanan Sigid juga memberikan gambaran bahwa keberhasilan tidak selalu datang melalui satu jalur. Ada proses pendidikan, pengalaman kerja, pembelajaran mandiri, keberanian mencoba, dan kesempatan yang harus dimanfaatkan. Tidak harus menunggu menjadi ahli untuk mulai berkarya. Sering kali kemampuan justru tumbuh ketika seseorang berani memulai, mencoba, memperbaiki kesalahan, dan terus mengembangkan hasil pekerjaannya.</p>
+                    </div>
+                </div>
 
-  <!-- FLOATING WHATSAPP QUICK ACTION BUTTON -->
-  <a 
-    id="floating-wa-btn"
-    href="https://wa.me/6281326478005" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    aria-label="WhatsApp Sigid Khoironi, S.E."
-    class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all border border-emerald-400/40"
-  >
-    <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
-    <span data-i18n="floatingWaLabel">WhatsApp</span>
-  </a>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-stone-200 dark:border-slate-800 bg-ivory-200/60 dark:bg-obsidian-950 py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full bg-white dark:bg-obsidian-800 p-0.5 border border-amber-700/40 dark:border-amber-400/40 overflow-hidden shadow-sm shrink-0">
-            <img src="LOGO.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/B45309/FAF8F5?text=SK';" alt="Logo Sigid Khoironi, S.E." class="w-full h-full object-contain rounded-full" />
-          </div>
-          <div>
-            <span class="block font-serif font-bold text-stone-900 dark:text-white">Sigid Khoironi, S.E.</span>
-            <span data-i18n="footerTagline" class="block text-xs text-stone-600 dark:text-slate-400">Pengusaha & Pengembang Aplikasi Digital</span>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs text-stone-600 dark:text-slate-400">
-          <a href="https://wa.me/6281326478005" target="_blank" rel="noopener noreferrer" id="footer-wa-link" class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
-            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-            <span>WA: +62 813-2647-8005</span>
-          </a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Kelet+RT+7+RW+23+Keling+Jepara+Jawa+Tengah+Indonesia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-amber-700 dark:text-amber-400"></i>
-            <span>Kelet RT 7 RW 23, Kec. Keling, Kab. Jepara, Jawa Tengah, Indonesia</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="pt-6 border-t border-stone-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-slate-400">
-        <p>© 2026 Sigid Khoironi, S.E. <span data-i18n="footerRights">Hak Cipta Dilindungi.</span></p>
-        <p class="font-serif italic text-stone-600 dark:text-slate-400">SinarMart Kelet • Digital Solutions</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- JAVASCRIPT LOGIC: Bilingual Dictionary, Interactive Chapters, Timeline & Theme -->
-  <script>
-    // 1. State Management
-    let currentLang = 'id';
-    let currentChapterIndex = 0;
-
-    // 2. Bilingual Content Dictionary (Indonesian & English)
-    const contentData = {
-      id: {
-        brandSubtitle: "Pengusaha & Pengembang Aplikasi Digital",
-        navStory: "Kisah & Biografi",
-        navTimeline: "Linimasa",
-        navWorks: "Karya & Fokus",
-        navInspire: "Manifesto",
-        navContact: "Kontak",
-        heroBadge: "Biografi & Portofolio Resmi",
-        heroHeadline: "Dari Alumni SMK Muhammadiyah 01 Keling, Merantau ke Surabaya, Hingga Menjadi Pengusaha dan Pengembang Aplikasi Digital.",
-        heroLead: "Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan membangun kemandirian serta menghadirkan solusi nyata bagi masyarakat.",
-        heroPortraitBadge: "Alumni SMK Muhammadiyah 01 Keling • S.E. • Owner SinarMart & Pengembang Aplikasi",
-        statEdu: "Sarjana Ekonomi Surabaya",
-        statDev: "Pengembang Aplikasi Toko",
-        statBiz: "Owner Ritel Kelet, Jepara",
-        btnReadBio: "Baca Kisah Lengkap",
-        btnExploreWorks: "Eksplorasi Karya & Usaha",
-        bioEyebrow: "Catatan Perjalanan Hidup",
-        bioTitle: "Lima Babak Ketekunan & Karya",
-        bioIntro: "Tidak semua perjalanan menuju kesuksesan dimulai dari kemudahan. Kisah Sigid Khoironi adalah bukti bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang dapat membuka jalan menuju masa depan yang luas.",
-        bioCardCaption: "Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart & Pengembang Aplikasi",
-        btnPrevChapter: "Bab Sebelumnya",
-        btnNextChapter: "Bab Selanjutnya",
-        chapters: [
-          {
-            roman: "Bab I",
-            shortTitle: "SMK Muhammadiyah 01 Keling",
-            title: "Berawal dari SMK Muhammadiyah 01 Keling, Jepara",
-            location: "Keling, Kabupaten Jepara",
-            paragraphs: [
-              "Sigid Khoironi merupakan salah satu alumni SMK Muhammadiyah 01 Keling, Kabupaten Jepara. Pendidikan kejuruan menjadi fondasi awal yang membentuk karakter, kedisiplinan, serta semangat untuk terus bertumbuh.",
-              "Setelah menyelesaikan pendidikan menengah kejuruan, ia tidak berhenti melangkah. Keinginan kuat untuk menempuh pendidikan tinggi serta memperluas cakrawala pengalaman membawanya mengambil keputusan besar: merantau ke Kota Pahlawan, Surabaya."
-            ],
-            highlight: "Pendidikan kejuruan bukanlah batas akhir, melainkan titik awal membangun kedisiplinan dan keberanian bermimpi lebih tinggi."
-          },
-          {
-            roman: "Bab II",
-            shortTitle: "Merantau & Sarjana Ekonomi (S.E.)",
-            title: "Merantau ke Surabaya dan Menyelesaikan Pendidikan Sarjana",
-            location: "Surabaya, Jawa Timur",
-            paragraphs: [
-              "Di Surabaya, Sigid menempuh pendidikan tinggi hingga berhasil meraih gelar Sarjana Ekonomi (S.E.). Menjalani hidup sebagai perantau sekaligus mahasiswa melatih manajemen waktu, kemandirian, dan ketangguhan mental.",
-              "Di sela kesibukan kuliah, ia berkontribusi sebagai tutor atau pembimbing di salah satu lembaga komputer di Surabaya. Dari aktivitas mengajar tersebut, ia memperdalam wawasan teknis sekaligus belajar memahami kebutuhan nyata pengguna teknologi."
-            ],
-            highlight: "Mengajar dan membimbing orang lain di lembaga komputer menumbuhkan kecintaan mendalam terhadap dunia teknologi informasi."
-          },
-          {
-            roman: "Bab III",
-            shortTitle: "Kecintaan IT & Belajar Otodidak",
-            title: "Kecintaan terhadap IT dan Semangat Belajar Otodidak",
-            location: "Eksplorasi Digital Mandiri",
-            paragraphs: [
-              "Bagi Sigid, teknologi informasi bukan sekadar alat bantu kerja, melainkan ruang kreativitas tanpa batas. Ia mendalami cara kerja sistem, perancangan program, hingga pembuatan aplikasi secara otodidak melalui rasa ingin tahu dan keberanian mencoba.",
-              "Dari ketekunan tersebut lahirlah berbagai karya aplikasi, termasuk aplikasi toko dan sistem operasional usaha yang dirancang untuk mempermudah pengelolaan, mempercepat pelayanan, dan memberi solusi nyata."
-            ],
-            highlight: "Belajar tidak selalu menunggu ruang kelas; rasa ingin tahu dan keberanian mencoba adalah guru terbaik dalam menguasai teknologi."
-          },
-          {
-            roman: "Bab IV",
-            shortTitle: "Pengalaman Perusahaan Besar",
-            title: "Menempa Profesionalisme di Berbagai Perusahaan Besar",
-            location: "Berbagai Daerah di Indonesia",
-            paragraphs: [
-              "Sebelum membangun usaha mandiri, Sigid meniti perjalanan profesional dengan bekerja di sejumlah perusahaan besar di berbagai daerah di Indonesia. Pengalaman ini memperkaya perspektifnya terhadap tata kelola organisasi.",
-              "Berinteraksi dengan beragam sistem kerja membentuk kedisiplinan, ketelitian manajemen operasional, standar pelayanan pelanggan, serta cara mengelola sumber daya secara efektif."
-            ],
-            highlight: "Pengalaman kerja bukan sekadar mencari penghasilan, melainkan mengumpulkan pengetahuan dan sistem kerja sebagai bekal kemandirian."
-          },
-          {
-            roman: "Bab V",
-            shortTitle: "Owner SinarMart Kelet",
-            title: "SinarMart Kelet: Mengembangkan Usaha di Kampung Halaman",
-            location: "Kelet, Keling, Jepara",
-            paragraphs: [
-              "Berbekal pengalaman korporasi, ilmu ekonomi, dan keahlian pengembangan aplikasi, Sigid kembali ke daerah asalnya dan mendirikan usaha ritel SinarMart di Kelet, Kabupaten Jepara.",
-              "Kehadiran SinarMart menjadi wujud nyata sinergi antara kewirausahaan dan teknologi—membawa pengalaman perantauan untuk menggerakkan perekonomian serta melayani kebutuhan masyarakat sekitar secara modern."
-            ],
-            highlight: "Kembali membangun daerah asal dengan memadukan manajemen usaha modern dan teknologi aplikasi buatan sendiri."
-          }
-        ],
-        timeEyebrow: "Jejak Langkah & Dedikasi",
-        timeTitle: "Linimasa Pendidikan & Karier",
-        timeline: [
-          {
-            era: "Fondasi Pendidikan",
-            title: "Alumni SMK Muhammadiyah 01 Keling, Jepara",
-            desc: "Membangun disiplin dasar, etos kerja kejuruan, dan tekad kuat untuk merantau demi pendidikan serta masa depan yang lebih luas."
-          },
-          {
-            era: "Perantauan & Akademik",
-            title: "Sarjana Ekonomi (S.E.) & Tutor Komputer di Surabaya",
-            desc: "Menyelesaikan studi S1 Ekonomi sembari membimbing peserta didik di lembaga komputer Surabaya, menumbuhkan kecintaan pada dunia IT."
-          },
-          {
-            era: "Karier Korporasi",
-            title: "Profesional di Berbagai Perusahaan Besar Indonesia",
-            desc: "Mempelajari sistem manajemen, budaya organisasi, efisiensi operasional, dan pelayanan pelanggan di berbagai daerah."
-          },
-          {
-            era: "Inovasi Digital",
-            title: "Pengembang Aplikasi Toko & Sistem Usaha Mandiri",
-            desc: "Belajar otodidak merancang perangkat lunak kasir (POS), inventaris, dan solusi digital praktis untuk kebutuhan bisnis."
-          },
-          {
-            era: "Kewirausahaan Ritel",
-            title: "Founder & Owner SinarMart Kelet, Jepara",
-            desc: "Mengintegrasikan pengalaman bisnis dan teknologi aplikasi untuk membangun pusat kebutuhan masyarakat di kampung halaman."
-          }
-        ],
-        worksEyebrow: "Kompetensi & Kontribusi Nyata",
-        worksTitle: "Pilar Keahlian & Karya Digital",
-        worksSubtitle: "Perpaduan antara pemahaman manajemen bisnis ritel dan kemampuan merancang sistem aplikasi digital secara mandiri.",
-        pillars: [
-          {
-            icon: "code-2",
-            tag: "Digital Engineering",
-            title: "Pengembangan Aplikasi Toko & Usaha",
-            desc: "Merancang sistem Point of Sale (POS), pencatatan stok barang, laporan transaksi, dan aplikasi operasional untuk mempercepat pelayanan usaha."
-          },
-          {
-            icon: "store",
-            tag: "Retail & Management",
-            title: "Kewirausahaan & Manajemen Ritel",
-            desc: "Mengelola SinarMart di Kelet, Jepara dengan standar operasional yang rapi, berorientasi pada kepuasan pelanggan dan kebutuhan masyarakat."
-          },
-          {
-            icon: "book-open",
-            tag: "Mentorship & IT Literacy",
-            title: "Edukasi & Literasi Teknologi",
-            desc: "Berbekal pengalaman sebagai tutor komputer di Surabaya, aktif mendorong generasi muda agar melek digital dan berani menciptakan karya."
-          }
-        ],
-        spotlightTag: "Sinergi Bisnis & Teknologi",
-        spotlightTitle: "SinarMart Kelet & Ekosistem Aplikasi Usaha",
-        spotlightDesc: "Kembali ke daerah asal di Kelet, Jepara untuk mendirikan SinarMart bukan sekadar membuka usaha ritel, melainkan menerapkan seluruh pengalaman manajerial perusahaan besar dan sistem aplikasi toko buatan sendiri untuk melayani masyarakat secara lebih cepat, rapi, dan modern.",
-        spotStoreSub: "Keling, Kabupaten Jepara",
-        spotAppTitle: "Sistem POS & Manajemen Toko",
-        spotAppSub: "Solusi Digital Praktis & Efisien",
-        quoteEyebrow: "Pesan Untuk Pelajar & Generasi Muda SMK",
-        quoteMain: "“Jangan hanya menjadi pengguna teknologi. Belajarlah untuk memahami, mengembangkan, dan menciptakan teknologi.”",
-        quoteBody: "Pendidikan di SMK bukanlah batas akhir untuk meraih cita-cita. Masa depan tidak hanya dimiliki oleh mereka yang memiliki gelar tinggi, tetapi oleh mereka yang mau terus belajar, berani mencoba, dan mampu menghasilkan karya yang bermanfaat bagi masyarakat.",
-        quoteMotto: "“Belajar dari pengalaman, berkembang dengan pengetahuan, dan berkarya untuk masa depan.”",
-        contactEyebrow: "Silaturahmi & Kolaborasi",
-        contactTitle: "Mari Terhubung & Berdiskusi",
-        contactDesc: "Terbuka untuk diskusi seputar pengembangan aplikasi usaha, kewirausahaan ritel, maupun berbagi motivasi bagi pelajar dan alumni SMK.",
-        contactWaLabel: "WhatsApp Resmi",
-        contactWaBadge: "Chat Langsung",
-        contactLocLabel: "Alamat Lengkap & Lokasi Usaha",
-        contactMapsBtn: "Buka di Google Maps",
-        contactAlmLabel: "Jejak Almamater",
-        contactAlmVal: "Alumni SMK Muhammadiyah 01 Keling & Sarjana Ekonomi (S.E.) Surabaya",
-        formNameLabel: "Nama Lengkap",
-        formTopicLabel: "Topik Diskusi",
-        optApp: "Pengembangan Aplikasi Digital / POS",
-        optBiz: "SinarMart Kelet & Kemitraan Ritel",
-        optEdu: "Kolaborasi & Edukasi / Motivasi SMK",
-        formMsgLabel: "Pesan Anda",
-        btnSendMsg: "Kirim via WhatsApp",
-        floatingWaLabel: "Hubungi WA",
-        waDefaultGreeting: "Halo Bapak Sigid Khoironi, S.E., saya mengunjungi website profil Anda dan ingin berdiskusi.",
-        feedbackSuccess: "Membuka WhatsApp menuju +62 813-2647-8005 dengan pesan Anda...",
-        footerTagline: "Pengusaha & Pengembang Aplikasi Digital",
-        footerRights: "Hak Cipta Dilindungi."
-      },
-      en: {
-        brandSubtitle: "Entrepreneur & Digital App Developer",
-        navStory: "Biography",
-        navTimeline: "Timeline",
-        navWorks: "Works & Focus",
-        navInspire: "Manifesto",
-        navContact: "Contact",
-        heroBadge: "Official Biography & Portfolio",
-        heroHeadline: "From SMK Muhammadiyah 01 Keling Alumnus, Venturing to Surabaya, to Becoming an Entrepreneur and Digital Application Developer.",
-        heroLead: "A lifelong journey of resilience, boundless curiosity, and passion for information technology—building independence and creating practical digital solutions for the community.",
-        heroPortraitBadge: "SMK Muhammadiyah 01 Keling Alumnus • S.E. • Owner of SinarMart & App Developer",
-        statEdu: "Bachelor of Economics, Surabaya",
-        statDev: "Retail & Business App Developer",
-        statBiz: "Owner of SinarMart Kelet, Jepara",
-        btnReadBio: "Read Full Story",
-        btnExploreWorks: "Explore Works & Ventures",
-        bioEyebrow: "Chronicles of a Journey",
-        bioTitle: "Five Chapters of Perseverance & Creation",
-        bioIntro: "Not every path to success begins with ease. Sigid Khoironi's story demonstrates how a willingness to learn, discipline, and courage to seize opportunities open doors to a broader future.",
-        bioCardCaption: "SMK Muhammadiyah 01 Keling Alumnus • Owner of SinarMart & App Developer",
-        btnPrevChapter: "Previous Chapter",
-        btnNextChapter: "Next Chapter",
-        chapters: [
-          {
-            roman: "Chapter I",
-            shortTitle: "SMK Muhammadiyah 01 Keling",
-            title: "Rooted at SMK Muhammadiyah 01 Keling, Jepara",
-            location: "Keling, Jepara Regency",
-            paragraphs: [
-              "Sigid Khoironi is a proud alumnus of SMK Muhammadiyah 01 Keling in Jepara Regency. Vocational education served as the foundational bedrock that instilled discipline, practical mindset, and a drive for continuous self-improvement.",
-              "Upon graduating from vocational high school, he chose not to stop there. Determined to pursue higher education and broader horizons, he took a bold step by relocating to Surabaya."
-            ],
-            highlight: "Vocational education is never a finish line—it is the launching pad for discipline and the courage to dream bigger."
-          },
-          {
-            roman: "Chapter II",
-            shortTitle: "Surabaya & Bachelor of Economics",
-            title: "Venturing to Surabaya and Earning a Bachelor of Economics (S.E.)",
-            location: "Surabaya, East Java",
-            paragraphs: [
-              "In Surabaya, Sigid pursued higher education and earned his Bachelor of Economics (S.E.) degree. Living as an out-of-town student taught him time management, independence, and resilience.",
-              "Alongside his university studies, he served as a computer tutor at a training institute in Surabaya. Teaching others deepened his technical command and taught him how real users interact with technology."
-            ],
-            highlight: "Guiding students at a computer institute sparked a lifelong passion for information technology and software craftsmanship."
-          },
-          {
-            roman: "Chapter III",
-            shortTitle: "Passion for IT & Self-Taught Mastery",
-            title: "Passion for IT and the Spirit of Self-Taught Learning",
-            location: "Independent Digital Craft",
-            paragraphs: [
-              "To Sigid, information technology is far more than a daily utility—it is an arena of limitless problem-solving. Through self-directed study, curiosity, and fearless experimentation, he mastered system architecture and software design.",
-              "From this dedication emerged custom applications, including retail store systems designed to streamline operations, accelerate service, and deliver tangible value."
-            ],
-            highlight: "True learning does not wait for a classroom; curiosity and the courage to iterate are the finest teachers in technology."
-          },
-          {
-            roman: "Chapter IV",
-            shortTitle: "Major Corporate Experience",
-            title: "Forging Professionalism Across Major Corporations",
-            location: "Across Indonesia",
-            paragraphs: [
-              "Prior to establishing his own enterprise, Sigid built a solid corporate career across several major companies in different regions of Indonesia, broadening his organizational perspective.",
-              "Navigating diverse corporate environments honed his operational discipline, management acumen, customer service standards, and effective resource stewardship."
-            ],
-            highlight: "Corporate experience is not merely about earning a living—it is about gathering operational wisdom to build future independence."
-          },
-          {
-            roman: "Chapter V",
-            shortTitle: "Owner of SinarMart Kelet",
-            title: "SinarMart Kelet: Growing Enterprise in His Hometown",
-            location: "Kelet, Keling, Jepara",
-            paragraphs: [
-              "Armed with corporate management experience, an economics degree, and software development expertise, Sigid returned to his hometown to establish SinarMart in Kelet, Jepara Regency.",
-              "SinarMart stands as a living synergy between entrepreneurship and technology—bringing big-city operational standards and custom-built retail software to serve the local community."
-            ],
-            highlight: "Returning home to empower the local economy by blending modern retail management with self-developed digital applications."
-          }
-        ],
-        timeEyebrow: "Milestones & Dedication",
-        timeTitle: "Education & Career Timeline",
-        timeline: [
-          {
-            era: "Educational Foundation",
-            title: "Alumnus of SMK Muhammadiyah 01 Keling, Jepara",
-            desc: "Cultivated core discipline, vocational work ethic, and the resolve to venture outward for higher education."
-          },
-          {
-            era: "Academics & Mentorship",
-            title: "Bachelor of Economics (S.E.) & Computer Tutor in Surabaya",
-            desc: "Completed undergraduate studies in Economics while mentoring learners at a Surabaya computer institute."
-          },
-          {
-            era: "Corporate Career",
-            title: "Professional Roles at Major Indonesian Enterprises",
-            desc: "Gained hands-on insight into corporate operations, management workflows, and customer service across regions."
-          },
-          {
-            era: "Digital Innovation",
-            title: "Independent Developer of Retail & Business Applications",
-            desc: "Self-taught software engineering to build Point-of-Sale (POS), inventory, and practical business efficiency apps."
-          },
-          {
-            era: "Retail Entrepreneurship",
-            title: "Founder & Owner of SinarMart Kelet, Jepara",
-            desc: "Integrating business management and custom retail software to serve community needs in Kelet, Jepara."
-          }
-        ],
-        worksEyebrow: "Competencies & Impact",
-        worksTitle: "Core Pillars & Digital Works",
-        worksSubtitle: "Bridging retail business management expertise with independent digital application engineering.",
-        pillars: [
-          {
-            icon: "code-2",
-            tag: "Digital Engineering",
-            title: "Retail & Business App Development",
-            desc: "Designing Point-of-Sale (POS) systems, inventory tracking, transaction reporting, and operational tools that accelerate business workflows."
-          },
-          {
-            icon: "store",
-            tag: "Retail & Management",
-            title: "Entrepreneurship & Retail Operations",
-            desc: "Leading SinarMart in Kelet, Jepara with structured operational standards focused on customer satisfaction and community reliability."
-          },
-          {
-            icon: "book-open",
-            tag: "Mentorship & IT Literacy",
-            title: "Technology Education & Literacy",
-            desc: "Drawing from his background as a computer tutor in Surabaya to inspire youth to become creators—not merely consumers—of technology."
-          }
-        ],
-        spotlightTag: "Synergy of Business & Tech",
-        spotlightTitle: "SinarMart Kelet & Business App Ecosystem",
-        spotlightDesc: "Returning to Kelet, Jepara to establish SinarMart goes beyond opening a retail store—it represents the synthesis of corporate management discipline and custom-built store applications to deliver fast, accurate, and modern service.",
-        spotStoreSub: "Keling, Jepara Regency",
-        spotAppTitle: "POS & Store Management System",
-        spotAppSub: "Practical & Efficient Digital Solutions",
-        quoteEyebrow: "Message for Students & Vocational Youth",
-        quoteMain: "“Do not merely be a consumer of technology. Learn to understand, develop, and create technology.”",
-        quoteBody: "Vocational high school is not the final boundary of your aspirations. The future belongs not only to those with prestigious titles, but to those who keep learning, dare to try, and create works that benefit society.",
-        quoteMotto: "“Learn from experience, grow with knowledge, and create for the future.”",
-        contactEyebrow: "Connection & Collaboration",
-        contactTitle: "Let's Connect & Collaborate",
-        contactDesc: "Open for discussions regarding business application development, retail entrepreneurship, or motivational sharing sessions for vocational students and alumni.",
-        contactWaLabel: "Official WhatsApp",
-        contactWaBadge: "Direct Chat",
-        contactLocLabel: "Complete Address & Business Location",
-        contactMapsBtn: "Open in Google Maps",
-        contactAlmLabel: "Alma Mater Roots",
-        contactAlmVal: "Alumnus of SMK Muhammadiyah 01 Keling & Bachelor of Economics (S.E.) Surabaya",
-        formNameLabel: "Full Name",
-        formTopicLabel: "Discussion Topic",
-        optApp: "Digital App / POS Development",
-        optBiz: "SinarMart Kelet & Retail Partnership",
-        optEdu: "Collaboration & Education / Student Motivation",
-        formMsgLabel: "Your Message",
-        btnSendMsg: "Send via WhatsApp",
-        floatingWaLabel: "WhatsApp Chat",
-        waDefaultGreeting: "Hello Mr. Sigid Khoironi, S.E., I visited your official profile website and would like to connect.",
-        feedbackSuccess: "Opening WhatsApp to +62 813-2647-8005 with your message...",
-        footerTagline: "Entrepreneur & Digital App Developer",
-        footerRights: "All Rights Reserved."
-      }
-    };
-
-    // 3. Render Interactive Chapters
-    function renderChapters() {
-      const data = contentData[currentLang];
-      const tabsContainer = document.getElementById('chapter-tabs');
-      tabsContainer.innerHTML = '';
-
-      data.chapters.forEach((chap, idx) => {
-        const isActive = idx === currentChapterIndex;
-        const btn = document.createElement('button');
-        btn.onclick = () => selectChapter(idx);
-        btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-4 ${
-          isActive
-            ? 'bg-amber-700 dark:bg-amber-500 text-white dark:text-obsidian-950 border-amber-700 dark:border-amber-400 shadow-lg'
-            : 'bg-ivory-50 dark:bg-obsidian-800/70 text-stone-800 dark:text-slate-200 border-stone-200 dark:border-slate-700/80 hover:border-amber-700/60 dark:hover:border-amber-400/60'
-        }`;
-
-        btn.innerHTML = `
-          <div class="flex items-center gap-4">
-            <span class="font-serif italic font-bold text-sm px-2.5 py-1 rounded-lg ${
-              isActive
-                ? 'bg-white/20 text-white dark:bg-obsidian-950/15 dark:text-obsidian-950'
-                : 'bg-ivory-200 dark:bg-obsidian-900 text-amber-700 dark:text-amber-400'
-            }">${chap.roman}</span>
-            <div>
-              <span class="block font-bold text-sm sm:text-base leading-snug">${chap.shortTitle}</span>
-              <span class="block text-xs mt-0.5 ${isActive ? 'text-amber-100 dark:text-obsidian-900/80' : 'text-stone-500 dark:text-slate-400'}">${chap.location}</span>
+                <!-- Card B: Alumni yang Membawa Semangat Berkarya -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 text-blue-700 dark:text-cyan-400 text-xs font-bold mb-4">
+                            <i class="fa-solid fa-award"></i>
+                            <span data-i18n="alumniBadge">Jejak Kebanggaan Almamater</span>
+                        </div>
+                        <h3 data-i18n="ch8Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-4">
+                            Alumni yang Membawa Semangat Berkarya
+                        </h3>
+                        <div class="space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <p data-i18n="ch8P1">Bagi lingkungan pendidikan, kisah perjalanan alumni seperti Sigid Khoironi merupakan cerita yang patut didokumentasikan. SMK Muhammadiyah 01 Keling tidak hanya menjadi tempat seseorang memperoleh pendidikan formal, tetapi juga menjadi bagian dari perjalanan awal dalam membangun masa depan.</p>
+                            <p data-i18n="ch8P2">Dari Keling menuju Surabaya, dari bangku kuliah menuju pengalaman menjadi tutor komputer, dari belajar IT secara otodidak hingga menghasilkan karya aplikasi, dari pengalaman bekerja di berbagai perusahaan hingga menekuni usaha SinarMart di Kelet. Semua itu merupakan rangkaian perjalanan yang menunjukkan bahwa proses pengembangan diri dapat berlangsung sepanjang kehidupan.</p>
+                            <p data-i18n="ch8P3">Setiap pengalaman memiliki nilai. Setiap kesempatan dapat menjadi pembelajaran. Dan setiap kemampuan yang terus dikembangkan dapat membuka peluang baru.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+                        <p data-i18n="ch8Highlight" class="text-sm font-bold text-slate-900 dark:text-amber-300">
+                            Sigid Khoironi, S.E. menjadi salah satu contoh bahwa kecintaan terhadap ilmu pengetahuan dan teknologi dapat tumbuh menjadi keterampilan, karya, serta peluang usaha.
+                        </p>
+                    </div>
+                </div>
             </div>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 ${isActive ? 'opacity-100' : 'opacity-40'}"></i>
-        `;
-        tabsContainer.appendChild(btn);
-      });
 
-      // Update Active Reader Card
-      const activeChap = data.chapters[currentChapterIndex];
-      document.getElementById('chapter-roman').textContent = activeChap.roman;
-      document.getElementById('chapter-location').querySelector('span').textContent = activeChap.location;
-      document.getElementById('chapter-title').textContent = activeChap.title;
-      document.getElementById('chapter-highlight').textContent = `"${activeChap.highlight}"`;
-      document.getElementById('chapter-counter').textContent = `${currentChapterIndex + 1} / ${data.chapters.length}`;
+            <!-- Closing Quote Banner -->
+            <div class="relative rounded-[2rem] p-1 wpap-ring shadow-2xl">
+                <div class="rounded-[1.85rem] bg-slate-950 text-white p-7 sm:p-12 relative overflow-hidden">
+                    <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-blue-600/20 blur-3xl"></div>
+                    <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl"></div>
 
-      const bodyContainer = document.getElementById('chapter-body');
-      bodyContainer.innerHTML = activeChap.paragraphs.map(p => `<p>${p}</p>`).join('');
+                    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+                        <span data-i18n="closingTag" class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-amber-400 font-bold text-xs uppercase tracking-widest">
+                            Penutup: Jangan Berhenti Belajar, Jangan Takut Berkarya
+                        </span>
 
-      lucide.createIcons();
-    }
+                        <p data-i18n="closingIntro" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Perjalanan hidup tidak selalu berjalan lurus. Ada masa belajar, masa berjuang, masa bekerja, masa mencoba, dan masa membangun sesuatu yang baru. Berawal dari pendidikan di SMK Muhammadiyah 01 Keling, melanjutkan pendidikan ke Surabaya, memperoleh pengalaman sebagai tutor komputer, mengembangkan kemampuan IT secara otodidak, menghasilkan sejumlah karya aplikasi, meniti pengalaman di berbagai perusahaan besar, hingga menjadi owner SinarMart di Kelet — sebuah perjalanan yang memperlihatkan bahwa keterbatasan bukan alasan untuk berhenti bermimpi.
+                        </p>
 
-    function selectChapter(index) {
-      currentChapterIndex = index;
-      renderChapters();
-    }
+                        <!-- Iconic Quote Box -->
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/15 backdrop-blur-md">
+                            <i class="fa-solid fa-quote-left text-2xl sm:text-3xl text-amber-400 mb-3 block"></i>
+                            <blockquote data-i18n="mainQuote" class="font-display font-extrabold text-xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 leading-snug">
+                                “Jangan hanya menjadi pengguna teknologi. Belajarlah untuk memahami, mengembangkan, dan menciptakan teknologi.”
+                            </blockquote>
+                        </div>
 
-    function nextChapter() {
-      const total = contentData[currentLang].chapters.length;
-      currentChapterIndex = (currentChapterIndex + 1) % total;
-      renderChapters();
-    }
+                        <p data-i18n="closingOutro" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                            Sebab masa depan tidak hanya dimiliki oleh mereka yang memiliki gelar tinggi, tetapi juga oleh mereka yang mau terus belajar, berani mencoba, dan mampu menghasilkan karya yang bermanfaat bagi masyarakat.
+                        </p>
 
-    function prevChapter() {
-      const total = contentData[currentLang].chapters.length;
-      currentChapterIndex = (currentChapterIndex - 1 + total) % total;
-      renderChapters();
-    }
-
-    // 4. Render Timeline
-    function renderTimeline() {
-      const items = contentData[currentLang].timeline;
-      const container = document.getElementById('timeline-container');
-      container.innerHTML = items.map((item, idx) => `
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <!-- Timeline Node -->
-          <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-amber-700 dark:border-amber-400 bg-ivory-100 dark:bg-obsidian-900 text-amber-700 dark:text-amber-400 font-serif font-bold text-xs shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-            0${idx + 1}
-          </div>
-          <!-- Timeline Card -->
-          <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 shadow-sm hover:border-amber-700/50 dark:hover:border-amber-400/50 transition-all">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">${item.era}</span>
-            <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-white mt-1 mb-2">${item.title}</h3>
-            <p class="text-sm text-stone-600 dark:text-slate-300 leading-relaxed">${item.desc}</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // 5. Render Core Pillars
-    function renderPillars() {
-      const pillars = contentData[currentLang].pillars;
-      const grid = document.getElementById('pillars-grid');
-      grid.innerHTML = pillars.map(p => `
-        <div class="rounded-3xl bg-ivory-50 dark:bg-obsidian-800 border border-stone-200 dark:border-slate-700 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-700/10 dark:bg-amber-400/10 border border-amber-700/20 dark:border-amber-400/20 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-6">
-              <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                        <p data-i18n="motto" class="font-display italic font-bold text-base sm:text-lg text-amber-400 pt-2">
+                            “Belajar dari pengalaman, berkembang dengan pengetahuan, dan berkarya untuk masa depan.”
+                        </p>
+                    </div>
+                </div>
             </div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">${p.tag}</span>
-            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-white mt-1.5 mb-3">${p.title}</h3>
-            <p class="text-sm text-stone-600 dark:text-slate-300 leading-relaxed">${p.desc}</p>
-          </div>
         </div>
-      `).join('');
-      lucide.createIcons();
-    }
+    </section>
 
-    // 6. Language Switcher Function
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-300 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Footer Brand with LOGO.png -->
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <div class="w-14 h-14 rounded-full p-0.5 wpap-ring shrink-0 shadow-lg">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                            <img src="LOGO.png" 
+                                 alt="Logo Sigid Khoironi, S.E." 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120/1D4ED8/FACC15?text=SK';"
+                                 class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-extrabold text-lg text-white">
+                            SIGID KHOIRONI, S.E.
+                        </h4>
+                        <p data-i18n="footerTagline" class="text-xs sm:text-sm text-slate-400">
+                            Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart Kelet • Pengembang Aplikasi Digital
+                        </p>
+                    </div>
+                </div>
 
-      // Update Toggle Button Styles
-      const btnId = document.getElementById('btn-lang-id');
-      const btnEn = document.getElementById('btn-lang-en');
+                <!-- Quick Links -->
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-semibold">
+                    <a href="#beranda" data-i18n="navHome" class="hover:text-amber-400">Beranda</a>
+                    <span class="text-slate-700">•</span>
+                    <a href="#perjalanan" data-i18n="navJourney" class="hover:text-amber-400">Perjalanan</a>
+                    <span class="text-slate-700">•</span>
+                    <a href="#biografi" data-i18n="navBiography" class="hover:text-amber-400">Kisah Lengkap</a>
+                    <span class="text-slate-700">•</span>
+                    <a href="#inspirasi" data-i18n="navInspiration" class="hover:text-amber-400">Inspirasi</a>
+                </div>
+            </div>
 
-      if (lang === 'id') {
-        btnId.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all bg-amber-700 dark:bg-amber-500 text-white dark:text-obsidian-950 shadow-sm";
-        btnEn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all text-stone-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white";
-      } else {
-        btnEn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all bg-amber-700 dark:bg-amber-500 text-white dark:text-obsidian-950 shadow-sm";
-        btnId.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition-all text-stone-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white";
-      }
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p data-i18n="footerCopy">© 2026 Profil & Biografi Sigid Khoironi, S.E. Dokumentasi Kisah Inspiratif Alumni.</p>
+                <p data-i18n="footerLocation">Kelet, Keling, Kabupaten Jepara — Jawa Tengah</p>
+            </div>
+        </div>
+    </footer>
 
-      // Translate all static elements with data-i18n attribute
-      const dict = contentData[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
+    <!-- ==================== JAVASCRIPT: BILINGUAL ENGINE & THEME CONTROL ==================== -->
+    <script>
+        // Complete Bilingual Dictionary (Indonesian & English)
+        const translations = {
+            id: {
+                navSubtitle: "Pengusaha & Pengembang Aplikasi",
+                navHome: "Beranda",
+                navJourney: "Perjalanan",
+                navBiography: "Kisah Lengkap",
+                navVentures: "Karya & Bisnis",
+                navInspiration: "Inspirasi",
+                heroBadge: "Alumni Inspiratif SMK Muhammadiyah 01 Keling",
+                heroHeadline: "Dari Alumni SMK Muhammadiyah 01 Keling, Merantau ke Surabaya, Hingga Menjadi Pengusaha dan Pengembang Aplikasi Digital",
+                heroLead: "Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan Sigid Khoironi, S.E. — membuktikan bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang membuka jalan menuju masa depan yang lebih luas.",
+                ctaReadStory: "Baca Kisah Lengkap",
+                ctaTimeline: "Jejak Perjalanan",
+                role1Title: "Sarjana Ekonomi",
+                role1Sub: "Lulusan S1 Surabaya",
+                role2Title: "Tutor Komputer",
+                role2Sub: "Pembimbing IT",
+                role3Title: "App Developer",
+                role3Sub: "Aplikasi Toko & Usaha",
+                role4Title: "Owner SinarMart",
+                role4Sub: "Kelet, Jepara",
+                photoCaption: "Owner SinarMart Kelet & Pengembang Aplikasi Digital",
+                timelineTag: "Jejak Langkah & Transformasi",
+                timelineTitle: "Fase Perjalanan Hidup & Karier",
+                timelineDesc: "Dari bangku sekolah kejuruan di Keling hingga merantau ke kota pahlawan dan kembali membangun ekonomi daerah.",
+                step1Title: "SMK Muhammadiyah 01 Keling",
+                step1Desc: "Fondasi awal pendidikan kejuruan, kedisiplinan, serta tumbuhnya tekad untuk melangkah lebih jauh meraih masa depan.",
+                step2Title: "Merantau, S1 Ekonomi & Tutor IT",
+                step2Desc: "Menyelesaikan gelar Sarjana Ekonomi (S.E.) di Surabaya sekaligus menjadi tutor pembimbing di lembaga komputer.",
+                step3Title: "Pengembang Aplikasi Digital",
+                step3Desc: "Belajar pemrograman secara mandiri hingga melahirkan karya aplikasi toko dan berbagai sistem solusi usaha.",
+                step4Title: "Pengalaman Perusahaan Besar",
+                step4Desc: "Menempa profesionalisme, manajemen operasional, dan budaya kerja di berbagai perusahaan besar di Indonesia.",
+                step5Title: "Owner SinarMart Kelet",
+                step5Desc: "Kembali ke daerah asal untuk membangun usaha SinarMart dengan memadukan pengalaman bisnis dan teknologi.",
+                bioTag: "Artikel Biografi Lengkap",
+                bioTitle: "Kisah Perjalanan & Dedikasi Sigid Khoironi, S.E.",
+                bioSubtitle: "Dokumentasi inspiratif perjalanan pendidikan, perantauan, penguasaan teknologi informasi, hingga kewirausahaan.",
+                prologueP1: "Perjalanan panjang, semangat belajar tanpa batas, dan kecintaan terhadap teknologi informasi menjadi bagian penting dari kisah perjalanan Sigid Khoironi, S.E.",
+                prologueP2: "Tidak semua perjalanan menuju kesuksesan dimulai dari kemudahan. Ada yang harus meninggalkan kampung halaman, merantau ke kota besar, berjuang menyelesaikan pendidikan, bekerja, belajar secara mandiri, dan terus mengembangkan kemampuan di tengah berbagai tantangan kehidupan. Kisah perjalanan Sigid Khoironi menjadi salah satu gambaran bahwa kemauan belajar, ketekunan, dan keberanian mengambil peluang dapat membuka jalan menuju masa depan yang lebih luas.",
+                ch1Title: "Berawal dari SMK Muhammadiyah 01 Keling, Jepara",
+                ch1P1: "Sigid Khoironi merupakan salah satu alumni SMK Muhammadiyah 01 Keling, Kabupaten Jepara. Pendidikan kejuruan menjadi salah satu fondasi awal dalam perjalanan hidupnya. Dari lingkungan pendidikan tersebut, ia mulai membangun bekal pengetahuan, kedisiplinan, dan semangat untuk terus mengembangkan diri.",
+                ch1P2: "Setelah menyelesaikan pendidikan di SMK Muhammadiyah 01 Keling, Sigid tidak berhenti pada pencapaian pendidikan menengah. Ia memiliki keinginan untuk melanjutkan pendidikan ke jenjang yang lebih tinggi sekaligus mencari pengalaman dan kesempatan yang lebih luas.",
+                ch1P3: "Pilihan untuk merantau ke Surabaya menjadi salah satu langkah penting dalam kehidupannya. Kota besar dengan berbagai dinamika pendidikan, pekerjaan, dan perkembangan teknologi menjadi tempat baginya untuk menempa kemampuan dan memperluas wawasan.",
+                ch2Title: "Merantau ke Surabaya dan Menyelesaikan Pendidikan Sarjana",
+                ch2P1: "Di Surabaya, Sigid melanjutkan pendidikan hingga berhasil menyelesaikan jenjang Strata 1 (S1) dan memperoleh gelar Sarjana Ekonomi (S.E.).",
+                ch2P2: "Menjalani kehidupan sebagai perantau sekaligus mahasiswa tentu bukan perkara sederhana. Dibutuhkan kemampuan mengatur waktu, menjaga semangat, dan membangun kemandirian agar pendidikan dapat diselesaikan dengan baik.",
+                ch2P3: "Namun, perjalanan pendidikannya tidak hanya diisi dengan kegiatan perkuliahan. Ia juga memanfaatkan waktu dan kesempatan untuk mengembangkan kemampuan di bidang teknologi informasi, khususnya komputer dan dunia digital.",
+                ch2P4: "Menariknya, di tengah kesibukan kuliah, Sigid juga memiliki kesempatan untuk berkontribusi di salah satu lembaga komputer di Surabaya sebagai tutor atau pembimbing. Dalam kegiatan tersebut, ia membantu membimbing peserta dalam mempelajari komputer dan berbagai keterampilan yang berkaitan dengan teknologi informasi.",
+                ch2P5: "Pengalaman ini menjadi bagian penting dalam perjalanan pengembangan dirinya. Selain memperdalam pengetahuan, ia juga belajar bagaimana menyampaikan ilmu, membimbing orang lain, dan memahami kebutuhan pengguna teknologi.",
+                ch2P6: "Ada satu hal yang kemudian semakin kuat dalam dirinya: kecintaan terhadap dunia IT.",
+                ch3Title: "Kecintaan terhadap IT dan Semangat Belajar Otodidak",
+                ch3P1: "Bagi sebagian orang, teknologi informasi mungkin hanya sebatas alat untuk bekerja atau menjalankan aktivitas sehari-hari. Namun, bagi Sigid, dunia IT merupakan bidang yang memiliki tantangan sekaligus peluang besar untuk terus dikembangkan.",
+                ch3P2: "Ketertarikannya terhadap teknologi tidak berhenti pada kemampuan mengoperasikan komputer. Ia mulai mendalami bagaimana sebuah aplikasi dibuat, bagaimana sistem bekerja, bagaimana sebuah program dirancang, dan bagaimana teknologi dapat membantu menyelesaikan berbagai persoalan dalam kehidupan maupun kegiatan usaha.",
+                ch3P3: "Dengan semangat belajar secara otodidak, ia terus mengembangkan kemampuannya. Belajar tidak selalu harus menunggu ruang kelas, jadwal pelatihan, atau instruktur. Baginya, rasa ingin tahu, kemauan mencoba, dan keberanian menghadapi kesalahan merupakan bagian dari proses pembelajaran.",
+                ch3P4: "Dari proses tersebut, ia mulai menekuni bidang pembuatan dan perancangan aplikasi. Ia mengembangkan sejumlah karya aplikasi, termasuk aplikasi toko dan berbagai sistem yang berkaitan dengan kebutuhan usaha.",
+                ch3P5: "Pengalaman membuat aplikasi memberikan pemahaman bahwa teknologi bukan sekadar sesuatu yang terlihat canggih, tetapi harus memiliki manfaat nyata. Sebuah aplikasi harus mampu membantu pekerjaan, mempermudah pengelolaan, mempercepat pelayanan, dan memberikan solusi bagi penggunanya.",
+                ch4Title: "Pengalaman di Berbagai Perusahaan Besar",
+                ch4P1: "Sebelum kemudian dikenal sebagai pemilik usaha SinarMart di Kelet, Jepara, Sigid juga telah melewati perjalanan profesional dengan pengalaman bekerja di beberapa perusahaan besar di sejumlah daerah di Indonesia.",
+                ch4P2: "Pengalaman tersebut menjadi bagian dari proses pembentukan karakter dan kemampuan profesionalnya. Bekerja di lingkungan perusahaan memberikan kesempatan untuk mengenal berbagai pola kerja, budaya organisasi, tanggung jawab, manajemen, serta dinamika dunia usaha.",
+                ch4P3: "Pengalaman berpindah lingkungan dan berinteraksi dengan berbagai sistem pekerjaan tentu memberikan wawasan yang lebih luas. Ia dapat melihat bagaimana sebuah perusahaan menjalankan operasional, mengelola pekerjaan, melayani pelanggan, serta memanfaatkan sumber daya untuk mencapai tujuan.",
+                ch4P4: "Berbagai pengalaman tersebut menjadi bekal yang berharga ketika akhirnya ia mengambil langkah untuk menekuni dunia usaha secara lebih mandiri. Perjalanan profesionalnya menunjukkan bahwa pengalaman kerja bukan hanya tentang mendapatkan penghasilan, tetapi juga tentang mengumpulkan pengetahuan, membangun kedisiplinan, memahami persoalan, dan mempersiapkan diri untuk menghadapi tantangan berikutnya.",
+                ch5Title: "SinarMart Kelet: Mengembangkan Usaha dari Pengalaman",
+                ch5P1: "Salah satu perjalanan yang kemudian dijalani Sigid adalah menjadi owner SinarMart di Kelet, Kabupaten Jepara.",
+                ch5P2: "Kehadiran SinarMart menjadi bagian dari kiprahnya dalam dunia usaha. Setelah melalui berbagai pengalaman pendidikan, pekerjaan, dan pengembangan kemampuan di bidang teknologi, ia kemudian menekuni kegiatan bisnis yang lebih dekat dengan kebutuhan masyarakat.",
+                ch5P3: "Menjalankan usaha tentu memiliki tantangan tersendiri. Dunia bisnis membutuhkan ketekunan, kemampuan membaca kebutuhan konsumen, pengelolaan operasional, pelayanan, dan kemampuan beradaptasi terhadap perubahan. Pengalaman yang diperoleh dari dunia kerja maupun ketertarikannya terhadap teknologi menjadi bekal dalam menjalankan aktivitas usaha.",
+                ch5P4: "Menarik untuk melihat bagaimana perjalanan seseorang yang dahulu merantau untuk kuliah dan mengembangkan kemampuan, kemudian kembali membangun aktivitas usaha di daerah asalnya. Hal ini menjadi gambaran bahwa pengalaman yang diperoleh di luar daerah dapat menjadi modal untuk mengembangkan potensi ekonomi di lingkungan sendiri.",
+                ch6Title: "Teknologi, Kewirausahaan, dan Masa Depan Digital",
+                ch6P1: "Salah satu hal yang menarik dari perjalanan Sigid Khoironi adalah perpaduan antara pengalaman pendidikan, dunia kerja, kewirausahaan, dan kecintaannya terhadap teknologi informasi.",
+                ch6P2: "Ia tidak hanya tertarik menggunakan teknologi, tetapi juga mempelajari bagaimana menciptakan teknologi melalui aplikasi yang dikembangkan secara mandiri. Karya aplikasi toko dan berbagai aplikasi lainnya menjadi bagian dari proses pengembangan kemampuannya.",
+                ch6P3: "Di tengah perkembangan dunia digital yang semakin cepat, kemampuan memahami teknologi menjadi salah satu modal penting. Dunia usaha membutuhkan sistem yang semakin efektif, pelayanan yang semakin cepat, dan pengelolaan informasi yang semakin baik. Pengalaman seseorang yang memahami dunia usaha sekaligus memiliki ketertarikan terhadap pengembangan aplikasi tentu memiliki ruang untuk terus berkembang. Teknologi dapat menjadi jembatan antara kebutuhan masyarakat dan berbagai solusi yang dapat diciptakan melalui kreativitas manusia.",
+                pillarsTag: "Sinergi Bisnis & Teknologi",
+                pillarsTitle: "Pilar Keahlian, Karya & Kontribusi",
+                pillarsDesc: "Perpaduan harmonis antara ilmu ekonomi, manajemen perusahaan, pengembangan perangkat lunak, dan kewirausahaan ritel.",
+                pillar1Title: "SinarMart Kelet",
+                pillar1Desc: "Usaha ritel yang melayani kebutuhan masyarakat di Kelet, Kabupaten Jepara dengan manajemen operasional modern dan berorientasi pada kepuasan pelanggan.",
+                pillar2Title: "Aplikasi Toko & Sistem Usaha",
+                pillar2Desc: "Merancang dan membangun perangkat lunak kasir, manajemen inventaris toko, dan sistem informasi untuk mempercepat pelayanan serta efisiensi bisnis.",
+                pillar3Title: "Edukasi & Mentoring IT",
+                pillar3Desc: "Berpengalaman membimbing peserta didik di lembaga komputer Surabaya dalam menguasai keterampilan komputer praktis dan pemecahan masalah digital.",
+                pillar4Title: "Manajemen & Ekonomi (S.E.)",
+                pillar4Desc: "Bekal gelar Sarjana Ekonomi dan pengalaman bekerja di perusahaan besar nasional membentuk ketajaman analisis bisnis dan tata kelola yang disiplin.",
+                youthBadge: "Pesan untuk Pelajar & Alumni SMK",
+                ch7Title: "Menjadi Inspirasi bagi Generasi Muda",
+                ch7P1: "Kisah Sigid Khoironi memiliki pesan penting bagi generasi muda, khususnya para pelajar dan alumni SMK. Bahwa pendidikan di SMK bukanlah batas akhir untuk meraih cita-cita. Lulusan SMK memiliki kesempatan yang sama untuk melanjutkan pendidikan ke perguruan tinggi, bekerja di berbagai perusahaan, membangun usaha, bahkan menjadi pengembang teknologi.",
+                ch7P2: "Latar belakang pendidikan kejuruan dapat menjadi titik awal untuk membangun perjalanan yang lebih panjang. Hal yang tidak kalah penting adalah kemauan untuk terus belajar. Dunia teknologi berkembang sangat cepat. Apa yang dipelajari hari ini mungkin akan mengalami perubahan pada masa mendatang. Karena itu, kemampuan beradaptasi dan belajar secara mandiri menjadi modal yang sangat berharga.",
+                ch7P3: "Perjalanan Sigid juga memberikan gambaran bahwa keberhasilan tidak selalu datang melalui satu jalur. Ada proses pendidikan, pengalaman kerja, pembelajaran mandiri, keberanian mencoba, dan kesempatan yang harus dimanfaatkan. Tidak harus menunggu menjadi ahli untuk mulai berkarya. Sering kali kemampuan justru tumbuh ketika seseorang berani memulai, mencoba, memperbaiki kesalahan, dan terus mengembangkan hasil pekerjaannya.",
+                alumniBadge: "Jejak Kebanggaan Almamater",
+                ch8Title: "Alumni yang Membawa Semangat Berkarya",
+                ch8P1: "Bagi lingkungan pendidikan, kisah perjalanan alumni seperti Sigid Khoironi merupakan cerita yang patut didokumentasikan. SMK Muhammadiyah 01 Keling tidak hanya menjadi tempat seseorang memperoleh pendidikan formal, tetapi juga menjadi bagian dari perjalanan awal dalam membangun masa depan.",
+                ch8P2: "Dari Keling menuju Surabaya, dari bangku kuliah menuju pengalaman menjadi tutor komputer, dari belajar IT secara otodidak hingga menghasilkan karya aplikasi, dari pengalaman bekerja di berbagai perusahaan hingga menekuni usaha SinarMart di Kelet. Semua itu merupakan rangkaian perjalanan yang menunjukkan bahwa proses pengembangan diri dapat berlangsung sepanjang kehidupan.",
+                ch8P3: "Setiap pengalaman memiliki nilai. Setiap kesempatan dapat menjadi pembelajaran. Dan setiap kemampuan yang terus dikembangkan dapat membuka peluang baru.",
+                ch8Highlight: "Sigid Khoironi, S.E. menjadi salah satu contoh bahwa kecintaan terhadap ilmu pengetahuan dan teknologi dapat tumbuh menjadi keterampilan, karya, serta peluang usaha.",
+                closingTag: "Penutup: Jangan Berhenti Belajar, Jangan Takut Berkarya",
+                closingIntro: "Perjalanan hidup tidak selalu berjalan lurus. Ada masa belajar, masa berjuang, masa bekerja, masa mencoba, dan masa membangun sesuatu yang baru. Berawal dari pendidikan di SMK Muhammadiyah 01 Keling, melanjutkan pendidikan ke Surabaya, memperoleh pengalaman sebagai tutor komputer, mengembangkan kemampuan IT secara otodidak, menghasilkan sejumlah karya aplikasi, meniti pengalaman di berbagai perusahaan besar, hingga menjadi owner SinarMart di Kelet — sebuah perjalanan yang memperlihatkan bahwa keterbatasan bukan alasan untuk berhenti bermimpi.",
+                mainQuote: "“Jangan hanya menjadi pengguna teknologi. Belajarlah untuk memahami, mengembangkan, dan menciptakan teknologi.”",
+                closingOutro: "Sebab masa depan tidak hanya dimiliki oleh mereka yang memiliki gelar tinggi, tetapi juga oleh mereka yang mau terus belajar, berani mencoba, dan mampu menghasilkan karya yang bermanfaat bagi masyarakat.",
+                motto: "“Belajar dari pengalaman, berkembang dengan pengetahuan, dan berkarya untuk masa depan.”",
+                footerTagline: "Alumni SMK Muhammadiyah 01 Keling • Owner SinarMart Kelet • Pengembang Aplikasi Digital",
+                footerCopy: "© 2026 Profil & Biografi Sigid Khoironi, S.E. Dokumentasi Kisah Inspiratif Alumni.",
+                footerLocation: "Kelet, Keling, Kabupaten Jepara — Jawa Tengah"
+            },
+            en: {
+                navSubtitle: "Entrepreneur & Digital App Developer",
+                navHome: "Home",
+                navJourney: "Journey",
+                navBiography: "Full Biography",
+                navVentures: "Ventures & Tech",
+                navInspiration: "Inspiration",
+                heroBadge: "Inspiring Alumni of SMK Muhammadiyah 01 Keling",
+                heroHeadline: "From SMK Muhammadiyah 01 Keling Alumni, Moving to Surabaya, to Becoming an Entrepreneur and Digital Application Developer",
+                heroLead: "A long journey, boundless passion for learning, and deep love for information technology define the story of Sigid Khoironi, S.E. — proving that willingness to learn, perseverance, and courage to seize opportunities pave the way toward a broader future.",
+                ctaReadStory: "Read Full Biography",
+                ctaTimeline: "Life Milestones",
+                role1Title: "Bachelor of Economics",
+                role1Sub: "Surabaya University Grad",
+                role2Title: "Computer Tutor",
+                role2Sub: "IT Mentor & Instructor",
+                role3Title: "App Developer",
+                role3Sub: "Retail & Business Systems",
+                role4Title: "SinarMart Owner",
+                role4Sub: "Kelet, Jepara",
+                photoCaption: "Owner of SinarMart Kelet & Digital Application Developer",
+                timelineTag: "Milestones & Transformation",
+                timelineTitle: "Phases of Life & Career Journey",
+                timelineDesc: "From vocational high school in Keling to pursuing higher education in Surabaya and returning home to empower the local economy.",
+                step1Title: "SMK Muhammadiyah 01 Keling",
+                step1Desc: "The initial foundation of vocational education, discipline, and growing determination to step further toward a brighter future.",
+                step2Title: "Surabaya: Economics Degree & IT Tutor",
+                step2Desc: "Earned a Bachelor of Economics (S.E.) in Surabaya while serving as a computer tutor mentoring students in IT skills.",
+                step3Title: "Digital Application Developer",
+                step3Desc: "Mastered programming self-taught, creating retail store applications and practical software solutions for businesses.",
+                step4Title: "Major Corporate Experience",
+                step4Desc: "Honed professionalism, operational management, and organizational discipline across major companies in Indonesia.",
+                step5Title: "Owner of SinarMart Kelet",
+                step5Desc: "Returned to his hometown to build SinarMart, combining corporate business insights with digital technology.",
+                bioTag: "Complete Biographical Article",
+                bioTitle: "The Journey & Dedication of Sigid Khoironi, S.E.",
+                bioSubtitle: "An inspiring chronicle of education, migration, self-taught IT mastery, corporate career, and entrepreneurship.",
+                prologueP1: "A long journey, boundless spirit of learning, and deep passion for information technology form the core of Sigid Khoironi, S.E.'s life story.",
+                prologueP2: "Not every path to success begins with ease. Some must leave their hometown, migrate to a big city, strive to complete higher education, work, learn independently, and continuously grow amid life's challenges. Sigid Khoironi's story exemplifies how a willingness to learn, perseverance, and courage to embrace opportunities open doors to a wider future.",
+                ch1Title: "Starting from SMK Muhammadiyah 01 Keling, Jepara",
+                ch1P1: "Sigid Khoironi is an alumnus of SMK Muhammadiyah 01 Keling, Jepara Regency. Vocational education served as one of the earliest foundations in his life journey. Within that educational environment, he began building knowledge, discipline, and the drive for continuous self-improvement.",
+                ch1P2: "After graduating from SMK Muhammadiyah 01 Keling, Sigid did not stop at secondary education. He aspired to pursue higher education while seeking broader experiences and opportunities.",
+                ch1P3: "Choosing to move to Surabaya became a pivotal milestone in his life. The bustling metropolis, rich with educational dynamics, career prospects, and technological advancements, became the arena where he sharpened his skills and broadened his horizons.",
+                ch2Title: "Migrating to Surabaya and Earning a Bachelor's Degree",
+                ch2P1: "In Surabaya, Sigid pursued higher education until he successfully graduated with a Bachelor of Economics (S.E.) degree.",
+                ch2P2: "Living as both an out-of-town student and a self-reliant individual was no simple feat. It required strong time management, resilience, and independence to complete his studies well.",
+                ch2P3: "However, his academic journey went beyond university lectures. He seized every opportunity to develop his capabilities in information technology, particularly computers and the digital realm.",
+                ch2P4: "Remarkably, amidst his busy college schedule, Sigid also contributed at a computer training institution in Surabaya as a tutor and mentor, guiding students in learning computer operations and practical IT skills.",
+                ch2P5: "This experience became a vital chapter in his personal growth. Beyond deepening his technical knowledge, he learned how to communicate ideas clearly, mentor others, and understand real user needs.",
+                ch2P6: "One conviction grew ever stronger within him: a profound passion for the world of IT.",
+                ch3Title: "Passion for IT and Self-Taught Learning Spirit",
+                ch3P1: "For some, information technology is merely a tool for daily tasks. For Sigid, however, IT represents a field filled with intellectual challenges and vast opportunities for innovation.",
+                ch3P2: "His curiosity went far beyond operating computers. He delved into how applications are built, how systems operate, how software is architected, and how technology can solve real-world problems in daily life and business operations.",
+                ch3P3: "Driven by self-taught dedication, he continuously expanded his skillset. Learning never had to wait for a classroom, training schedule, or instructor. To him, curiosity, willingness to experiment, and courage to learn from mistakes are the essence of mastery.",
+                ch3P4: "Through this process, he began designing and developing software applications, creating retail store apps and various business management systems.",
+                ch3P5: "Building applications taught him that technology is not merely about looking sophisticated—it must deliver tangible value. A great application must streamline work, simplify management, accelerate service, and provide real solutions for its users.",
+                ch4Title: "Experience Across Major Corporations",
+                ch4P1: "Before becoming known as the owner of SinarMart in Kelet, Jepara, Sigid built a solid professional track record working at several major companies across various regions in Indonesia.",
+                ch4P2: "Those corporate experiences shaped his character and professional acumen. Working in structured business environments exposed him to diverse workflows, organizational cultures, accountability, management practices, and market dynamics.",
+                ch4P3: "Adapting to different workplaces and operational systems gave him a panoramic perspective on how enterprises run operations, manage teams, serve customers, and allocate resources effectively.",
+                ch4P4: "These lessons became invaluable capital when he eventually took the leap into independent entrepreneurship. His career demonstrates that work experience is not just about earning an income—it is about gathering wisdom, cultivating discipline, understanding challenges, and preparing for greater endeavors.",
+                ch5Title: "SinarMart Kelet: Building Business from Experience",
+                ch5P1: "One of the defining chapters Sigid subsequently embarked upon was becoming the owner of SinarMart in Kelet, Jepara Regency.",
+                ch5P2: "Establishing SinarMart marked his direct contribution to local commerce. Drawing from his academic background, corporate experience, and technological expertise, he built a retail business closely connected to everyday community needs.",
+                ch5P3: "Running a business brings its own set of challenges, demanding persistence, consumer insight, operational discipline, customer service excellence, and adaptability. His corporate background and tech-savvy mindset became key pillars in managing SinarMart effectively.",
+                ch5P4: "It is inspiring to see someone who once left his hometown to study and grow return to build economic value in his own community—proving that experience gained afar can become powerful capital to uplift one's home region.",
+                ch6Title: "Technology, Entrepreneurship, and the Digital Future",
+                ch6P1: "One of the most compelling aspects of Sigid Khoironi's journey is the synergy between formal education, corporate experience, entrepreneurship, and passion for information technology.",
+                ch6P2: "He is not content with merely being a consumer of technology; he actively creates solutions through independently developed applications, including store management systems and business tools.",
+                ch6P3: "In today's rapidly evolving digital era, technological literacy is a vital asset. Modern enterprises require efficient systems, faster customer service, and accurate data management. Combining business insight with software development capability creates limitless potential, turning technology into a bridge between community needs and creative human solutions.",
+                pillarsTag: "Business & Tech Synergy",
+                pillarsTitle: "Pillars of Expertise, Works & Impact",
+                pillarsDesc: "A harmonious blend of economics, corporate management, software engineering, and retail entrepreneurship.",
+                pillar1Title: "SinarMart Kelet",
+                pillar1Desc: "A community-focused retail enterprise in Kelet, Jepara Regency, managed with modern operational efficiency and customer-first service.",
+                pillar2Title: "Retail & Business Apps",
+                pillar2Desc: "Designing and building point-of-sale (POS) software, store inventory systems, and digital tools that accelerate business operations.",
+                pillar3Title: "IT Education & Mentoring",
+                pillar3Desc: "Experienced in mentoring students at a Surabaya computer institute to master practical computing and digital problem-solving.",
+                pillar4Title: "Management & Economics (S.E.)",
+                pillar4Desc: "A Bachelor of Economics degree paired with major corporate experience brings sharp business analysis and disciplined governance.",
+                youthBadge: "Message for Students & Vocational Alumni",
+                ch7Title: "Becoming an Inspiration for the Younger Generation",
+                ch7P1: "Sigid Khoironi's story carries a vital message for young people, especially vocational high school (SMK) students and alumni: graduating from SMK is never the final limit to achieving big dreams. Vocational graduates have equal opportunity to pursue university degrees, thrive in major corporations, build businesses, and become technology creators.",
+                ch7P2: "A vocational background serves as a strong launchpad for a much longer journey. Equally crucial is the commitment to lifelong learning. Technology evolves rapidly, making adaptability and self-directed learning indispensable assets.",
+                ch7P3: "Sigid's path illustrates that success rarely follows a single straight line. It combines formal education, work experience, self-study, courage to experiment, and seizing opportunities. One need not wait to become an expert before creating—true mastery grows when we dare to start, test, refine mistakes, and keep improving.",
+                alumniBadge: "Pride of the Alma Mater",
+                ch8Title: "An Alumnus Carrying the Spirit of Innovation",
+                ch8P1: "For educational institutions, documenting alumni stories like Sigid Khoironi's preserves invaluable inspiration. SMK Muhammadiyah 01 Keling is not merely a place for formal schooling, but the starting line for building a purposeful future.",
+                ch8P2: "From Keling to Surabaya, from university classrooms to mentoring as a computer tutor, from self-taught coding to building business apps, and from major corporations to owning SinarMart in Kelet—every chapter proves that personal growth is a lifelong pursuit.",
+                ch8P3: "Every experience holds value. Every opportunity can become a lesson. And every skill nurtured with dedication opens doors to new possibilities.",
+                ch8Highlight: "Sigid Khoironi, S.E. stands as living proof that passion for knowledge and technology can blossom into valuable skills, impactful creations, and thriving enterprises.",
+                closingTag: "Closing: Never Stop Learning, Never Fear Creating",
+                closingIntro: "Life's journey is rarely a straight path—there are seasons of learning, striving, working, experimenting, and building anew. Starting from SMK Muhammadiyah 01 Keling, pursuing higher education in Surabaya, mentoring as a computer tutor, mastering IT independently, creating business applications, working in major corporations, to owning SinarMart in Kelet — his journey proves that limitations are never a reason to stop dreaming.",
+                mainQuote: "“Do not merely be a user of technology. Learn to understand, develop, and create technology.”",
+                closingOutro: "Because the future belongs not only to those with prestigious titles, but to those who keep learning, dare to try, and create works that benefit society.",
+                motto: "“Learn from experience, grow with knowledge, and create for the future.”",
+                footerTagline: "SMK Muhammadiyah 01 Keling Alumnus • Owner of SinarMart Kelet • Digital App Developer",
+                footerCopy: "© 2026 Profile & Biography of Sigid Khoironi, S.E. Inspiring Alumni Documentation.",
+                footerLocation: "Kelet, Keling, Jepara Regency — Central Java, Indonesia"
+            }
+        };
+
+        let currentLang = 'id';
+
+        // Apply selected language across all elements with data-i18n
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Update language toggle button active states
+            const btnId = document.getElementById('btn-lang-id');
+            const btnEn = document.getElementById('btn-lang-en');
+
+            if (lang === 'id') {
+                btnId.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all bg-blue-700 text-white shadow-sm";
+                btnEn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+            } else {
+                btnEn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all bg-blue-700 text-white shadow-sm";
+                btnId.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+            }
+
+            try {
+                localStorage.setItem('sigid_lang', lang);
+            } catch (e) {}
         }
-      });
 
-      // Update Placeholders
-      const inputName = document.getElementById('input-name');
-      const inputMsg = document.getElementById('input-message');
-      if (lang === 'id') {
-        inputName.placeholder = "Contoh: Ahmad Fauzi";
-        inputMsg.placeholder = "Tuliskan pesan, pertanyaan, atau ajakan kolaborasi Anda...";
-      } else {
-        inputName.placeholder = "Example: Ahmad Fauzi";
-        inputMsg.placeholder = "Write your message, inquiry, or collaboration proposal...";
-      }
+        // Dark & Light Mode Toggle
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            updateThemeIcon(isDark);
+            try {
+                localStorage.setItem('sigid_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
 
-      // Update Direct WhatsApp URLs with Bilingual Pre-filled Greeting
-      const waBase = "https://wa.me/6281326478005?text=" + encodeURIComponent(dict.waDefaultGreeting);
-      const waLinks = ['contact-wa-link', 'floating-wa-btn', 'footer-wa-link'];
-      waLinks.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.href = waBase;
-      });
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.className = "fa-solid fa-sun text-base w-4 h-4 flex items-center justify-center text-amber-400";
+            } else {
+                icon.className = "fa-solid fa-moon text-base w-4 h-4 flex items-center justify-center text-slate-700";
+            }
+        }
 
-      // Re-render Dynamic Sections
-      renderChapters();
-      renderTimeline();
-      renderPillars();
-    }
+        // Mobile Navigation Drawer Controls
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.toggle('hidden');
+            icon.className = isHidden 
+                ? "fa-solid fa-bars text-base w-4 h-4 flex items-center justify-center" 
+                : "fa-solid fa-xmark text-base w-4 h-4 flex items-center justify-center";
+        }
 
-    // 7. Theme Toggle (Light Warm Ivory / Dark Deep Obsidian)
-    function toggleTheme() {
-      const htmlEl = document.documentElement;
-      htmlEl.classList.toggle('dark');
-      const isDark = htmlEl.classList.contains('dark');
-      localStorage.setItem('sk-theme', isDark ? 'dark' : 'light');
-      setLanguage(currentLang); // Refresh active button contrast
-    }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.add('hidden');
+            icon.className = "fa-solid fa-bars text-base w-4 h-4 flex items-center justify-center";
+        }
 
-    // 8. Mobile Menu Toggle
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
+        // Initialize Preferences on Load
+        (function initPreferences() {
+            try {
+                const savedTheme = localStorage.getItem('sigid_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                    updateThemeIcon(true);
+                } else {
+                    updateThemeIcon(false);
+                }
 
-    // 9. Contact Form Handler -> Redirects directly to WhatsApp +62 813-2647-8005
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const nameVal = document.getElementById('input-name').value.trim();
-      const topicSelect = document.getElementById('input-topic');
-      const topicLabel = topicSelect.options[topicSelect.selectedIndex].text;
-      const msgVal = document.getElementById('input-message').value.trim();
-
-      const formattedMessage = currentLang === 'id'
-        ? `Halo Bapak Sigid Khoironi, S.E.,\n\n*Nama:* ${nameVal}\n*Topik:* ${topicLabel}\n*Pesan:*\n${msgVal}`
-        : `Hello Mr. Sigid Khoironi, S.E.,\n\n*Name:* ${nameVal}\n*Topic:* ${topicLabel}\n*Message:*\n${msgVal}`;
-
-      const waUrl = `https://wa.me/6281326478005?text=${encodeURIComponent(formattedMessage)}`;
-
-      const feedback = document.getElementById('form-feedback');
-      const feedbackText = document.getElementById('form-feedback-text');
-      feedbackText.textContent = contentData[currentLang].feedbackSuccess;
-      feedback.classList.remove('hidden');
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      e.target.reset();
-      setTimeout(() => {
-        feedback.classList.add('hidden');
-      }, 6000);
-    }
-
-    // 10. Initialize Page on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      // Check saved theme preference
-      const savedTheme = localStorage.getItem('sk-theme');
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-      setLanguage('id');
-      lucide.createIcons();
-    });
-  </script>
+                const savedLang = localStorage.getItem('sigid_lang');
+                if (savedLang === 'en' || savedLang === 'id') {
+                    setLanguage(savedLang);
+                }
+            } catch (e) {
+                updateThemeIcon(false);
+            }
+        })();
+    </script>
 </body>
 </html>
